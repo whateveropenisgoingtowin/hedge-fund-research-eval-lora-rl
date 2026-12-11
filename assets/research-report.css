@@ -138,6 +138,21 @@ tbody tr:last-child > * { border-bottom: 0; }
 .billing-receipt { max-width: 660px; }
 .billing-receipt img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 
+html[lang="zh-CN"] :is(#workflow, #evaluation, #trajectory, #costs) > :not(figcaption) {
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html[lang="zh-CN"] :is(#evaluation, #costs) h3 {
+  font-family: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif;
+  font-weight: 700;
+}
+html[lang="zh-CN"] :is(#workflow .run-metrics dd, #evaluation .outcomes dd, #evaluation .readiness td, #costs .cost-total p, #costs dd) {
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+html[lang="zh-CN"] :is(#workflow .run-metrics dd, #evaluation .outcomes dd, #costs .cost-total p, #costs dd) {
+  font-weight: 600;
+}
+
 @media (max-width: 920px) {
   .report-layout { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
   .contents { position: static; }
