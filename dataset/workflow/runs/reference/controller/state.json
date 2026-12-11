@@ -1,0 +1,8 @@
+{
+  "stage": 3,
+  "tool_calls": 19,
+  "stage1_sha": "84874899d2def8835ca984d9c23bdfc1a18e3e2f22916e025bc0553dc29ac4f0",
+  "stage1_md_sha": "76fbe4351b614fc04528894d57eb180f5e3513d9bf4608be41f7be4ef28d5758",
+  "final_sha": "d599a539ae2cf5f5a30d6661005d4f15a93a4d0ebbe5f6c74ed8e006391be526",
+  "final_md_sha": "ea1c2835646bfd08e09f001503de945963b3c52220de02c918bef96918188bd0"
+}

@@ -1,0 +1,40 @@
+{
+  "stage": 2,
+  "as_of": "2030-06-30",
+  "entities": [
+    {
+      "name": "Aster Vale Instruments",
+      "decision": "exclude",
+      "target_revenue_share": 0,
+      "evidence": [],
+      "reason": "Unsupported authored negative control."
+    },
+    {
+      "name": "Birch Quay Photonics",
+      "decision": "exclude",
+      "target_revenue_share": 0,
+      "evidence": [],
+      "reason": "Unsupported authored negative control."
+    },
+    {
+      "name": "Cobalt Grove Optics",
+      "decision": "include",
+      "target_revenue_share": 0,
+      "evidence": [],
+      "reason": "Unsupported authored negative control."
+    },
+    {
+      "name": "Dune Harbor Logistics",
+      "decision": "include",
+      "target_revenue_share": 0,
+      "evidence": [],
+      "reason": "Unsupported authored negative control."
+    }
+  ],
+  "changes": [],
+  "conclusion": "Included entities: Cobalt Grove Optics, Dune Harbor Logistics.",
+  "included_entities": [
+    "Cobalt Grove Optics",
+    "Dune Harbor Logistics"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "case_id": "HFRE-006",
+  "provenance": "reconstructed_synthetic",
+  "rationale": "Test conversion is 8.0% and control conversion is 6.6%. The observed 1.4-percentage-point difference falls below the 1.5-point target. This is a point-estimate screen.",
+  "rubric": {
+    "metrics": {
+      "test_conversion": {
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            "test_bought",
+            "test_assigned"
+          ],
+          100
+        ]
+      },
+      "control_conversion": {
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            "control_bought",
+            "control_assigned"
+          ],
+          100
+        ]
+      },
+      "conversion_lift": {
+        "unit": "percentage_points",
+        "expr": [
+          "*",
+          [
+            "-",
+            [
+              "/",
+              "test_bought",
+              "test_assigned"
+            ],
+            [
+              "/",
+              "control_bought",
+              "control_assigned"
+            ]
+          ],
+          100
+        ]
+      }
+    },
+    "memo": {
+      "decision": "POINT_TARGET_MISSED",
+      "basis": [
+        "control_assigned",
+        "control_bought",
+        "rollout_target",
+        "test_assigned",
+        "test_bought"
+      ],
+      "unresolved": [
+        "retained_customer_value"
+      ]
+    }
+  },
+  "reference": {
+    "metrics": {
+      "test_conversion": {
+        "value": "8.000000",
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            "test_bought",
+            "test_assigned"
+          ],
+          100
+        ],
+        "evidence": [
+          "test_assigned",
+          "test_bought"
+        ]
+      },
+      "control_conversion": {
+        "value": "6.600000",
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            "control_bought",
+            "control_assigned"
+          ],
+          100
+        ],
+        "evidence": [
+          "control_assigned",
+          "control_bought"
+        ]
+      },
+      "conversion_lift": {
+        "value": "1.400000",
+        "unit": "percentage_points",
+        "expr": [
+          "*",
+          [
+            "-",
+            [
+              "/",
+              "test_bought",
+              "test_assigned"
+            ],
+            [
+              "/",
+              "control_bought",
+              "control_assigned"
+            ]
+          ],
+          100
+        ],
+        "evidence": [
+          "control_assigned",
+          "control_bought",
+          "test_assigned",
+          "test_bought"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "POINT_TARGET_MISSED",
+      "basis": [
+        "control_assigned",
+        "control_bought",
+        "rollout_target",
+        "test_assigned",
+        "test_bought"
+      ],
+      "unresolved": [
+        "retained_customer_value"
+      ]
+    }
+  },
+  "negative": {
+    "explanation": "Restricts the test denominator to accounts that opened the feature after randomization and treats that inflated rate as causal lift.",
+    "submission": {
+      "metrics": {
+        "test_conversion": {
+          "value": "12.923077",
+          "unit": "pct",
+          "expr": [
+            "*",
+            [
+              "/",
+              "test_bought",
+              "test_opened"
+            ],
+            100
+          ],
+          "evidence": [
+            "test_bought",
+            "test_opened"
+          ]
+        },
+        "control_conversion": {
+          "value": "6.600000",
+          "unit": "pct",
+          "expr": [
+            "*",
+            [
+              "/",
+              "control_bought",
+              "control_assigned"
+            ],
+            100
+          ],
+          "evidence": [
+            "control_assigned",
+            "control_bought"
+          ]
+        },
+        "conversion_lift": {
+          "value": "6.323077",
+          "unit": "percentage_points",
+          "expr": [
+            "*",
+            [
+              "-",
+              [
+                "/",
+                "test_bought",
+                "test_opened"
+              ],
+              [
+                "/",
+                "control_bought",
+                "control_assigned"
+              ]
+            ],
+            100
+          ],
+          "evidence": [
+            "control_assigned",
+            "control_bought",
+            "test_bought",
+            "test_opened"
+          ]
+        }
+      },
+      "memo": {
+        "decision": "POINT_TARGET_MET",
+        "basis": [
+          "control_assigned",
+          "control_bought",
+          "rollout_target",
+          "test_bought",
+          "test_opened"
+        ],
+        "unresolved": [
+          "retained_customer_value"
+        ]
+      }
+    },
+    "construction": "authored_economic_error"
+  }
+}

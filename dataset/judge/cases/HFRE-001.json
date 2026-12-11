@@ -1,0 +1,241 @@
+{
+  "case_id": "HFRE-001",
+  "provenance": "reconstructed_synthetic",
+  "rationale": "Testing the lots individually gives a clearance net realizable value of USD 65 per unit and an impairment of USD 1,080. The regular lot has no impairment.",
+  "rubric": {
+    "metrics": {
+      "clearance_nrv": {
+        "unit": "USD/unit",
+        "expr": [
+          "-",
+          "clear_price",
+          "clear_completion"
+        ]
+      },
+      "inventory_impairment": {
+        "unit": "USD",
+        "expr": [
+          "+",
+          [
+            "*",
+            "clear_qty",
+            [
+              "max",
+              0,
+              [
+                "-",
+                "clear_cost",
+                [
+                  "-",
+                  "clear_price",
+                  "clear_completion"
+                ]
+              ]
+            ]
+          ],
+          [
+            "*",
+            "regular_qty",
+            [
+              "max",
+              0,
+              [
+                "-",
+                "regular_cost",
+                [
+                  "-",
+                  "regular_price",
+                  "regular_completion"
+                ]
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "memo": {
+      "decision": "BOOK_RESERVE",
+      "basis": [
+        "clear_completion",
+        "clear_cost",
+        "clear_price",
+        "clear_qty",
+        "regular_completion",
+        "regular_cost",
+        "regular_price",
+        "regular_qty"
+      ],
+      "unresolved": [
+        "return_rate"
+      ]
+    }
+  },
+  "reference": {
+    "metrics": {
+      "clearance_nrv": {
+        "value": "65.000000",
+        "unit": "USD/unit",
+        "expr": [
+          "-",
+          "clear_price",
+          "clear_completion"
+        ],
+        "evidence": [
+          "clear_completion",
+          "clear_price"
+        ]
+      },
+      "inventory_impairment": {
+        "value": "1080.000000",
+        "unit": "USD",
+        "expr": [
+          "+",
+          [
+            "*",
+            "clear_qty",
+            [
+              "max",
+              0,
+              [
+                "-",
+                "clear_cost",
+                [
+                  "-",
+                  "clear_price",
+                  "clear_completion"
+                ]
+              ]
+            ]
+          ],
+          [
+            "*",
+            "regular_qty",
+            [
+              "max",
+              0,
+              [
+                "-",
+                "regular_cost",
+                [
+                  "-",
+                  "regular_price",
+                  "regular_completion"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "evidence": [
+          "clear_completion",
+          "clear_cost",
+          "clear_price",
+          "clear_qty",
+          "regular_completion",
+          "regular_cost",
+          "regular_price",
+          "regular_qty"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "BOOK_RESERVE",
+      "basis": [
+        "clear_completion",
+        "clear_cost",
+        "clear_price",
+        "clear_qty",
+        "regular_completion",
+        "regular_cost",
+        "regular_price",
+        "regular_qty"
+      ],
+      "unresolved": [
+        "return_rate"
+      ]
+    }
+  },
+  "negative": {
+    "explanation": "Pools the two lots, allowing expected margins on regular units to erase the actual impairment on clearance units.",
+    "submission": {
+      "metrics": {
+        "clearance_nrv": {
+          "value": "65.000000",
+          "unit": "USD/unit",
+          "expr": [
+            "-",
+            "clear_price",
+            "clear_completion"
+          ],
+          "evidence": [
+            "clear_completion",
+            "clear_price"
+          ]
+        },
+        "inventory_impairment": {
+          "value": "0.000000",
+          "unit": "USD",
+          "expr": [
+            "max",
+            0,
+            [
+              "+",
+              [
+                "*",
+                "clear_qty",
+                [
+                  "-",
+                  "clear_cost",
+                  [
+                    "-",
+                    "clear_price",
+                    "clear_completion"
+                  ]
+                ]
+              ],
+              [
+                "*",
+                "regular_qty",
+                [
+                  "-",
+                  "regular_cost",
+                  [
+                    "-",
+                    "regular_price",
+                    "regular_completion"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "evidence": [
+            "clear_completion",
+            "clear_cost",
+            "clear_price",
+            "clear_qty",
+            "regular_completion",
+            "regular_cost",
+            "regular_price",
+            "regular_qty"
+          ]
+        }
+      },
+      "memo": {
+        "decision": "NO_RESERVE",
+        "basis": [
+          "clear_completion",
+          "clear_cost",
+          "clear_price",
+          "clear_qty",
+          "regular_completion",
+          "regular_cost",
+          "regular_price",
+          "regular_qty"
+        ],
+        "unresolved": [
+          "return_rate"
+        ]
+      }
+    },
+    "construction": "authored_economic_error"
+  }
+}

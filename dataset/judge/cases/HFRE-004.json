@@ -1,0 +1,320 @@
+{
+  "case_id": "HFRE-004",
+  "provenance": "reconstructed_synthetic",
+  "rationale": "Index growth is approximately 5.0242%. The cap limits the reset to 3%. Renewed annual rent is USD 1,297,800, within the spending limit before unknown tax pass-through.",
+  "rubric": {
+    "metrics": {
+      "uncapped_growth": {
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "-",
+            [
+              "/",
+              "new_index",
+              "prior_index"
+            ],
+            1
+          ],
+          100
+        ]
+      },
+      "applied_growth": {
+        "unit": "pct",
+        "expr": [
+          "min",
+          "cap_pct",
+          [
+            "max",
+            "floor_pct",
+            [
+              "*",
+              [
+                "-",
+                [
+                  "/",
+                  "new_index",
+                  "prior_index"
+                ],
+                1
+              ],
+              100
+            ]
+          ]
+        ]
+      },
+      "renewed_rent": {
+        "unit": "USD/year",
+        "expr": [
+          "*",
+          "annual_rent",
+          [
+            "+",
+            1,
+            [
+              "/",
+              [
+                "min",
+                "cap_pct",
+                [
+                  "max",
+                  "floor_pct",
+                  [
+                    "*",
+                    [
+                      "-",
+                      [
+                        "/",
+                        "new_index",
+                        "prior_index"
+                      ],
+                      1
+                    ],
+                    100
+                  ]
+                ]
+              ],
+              100
+            ]
+          ]
+        ]
+      }
+    },
+    "memo": {
+      "decision": "WITHIN_AUTHORITY",
+      "basis": [
+        "annual_rent",
+        "cap_pct",
+        "floor_pct",
+        "new_index",
+        "prior_index",
+        "spending_limit"
+      ],
+      "unresolved": [
+        "property_tax_passthrough"
+      ]
+    }
+  },
+  "reference": {
+    "metrics": {
+      "uncapped_growth": {
+        "value": "5.024155",
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "-",
+            [
+              "/",
+              "new_index",
+              "prior_index"
+            ],
+            1
+          ],
+          100
+        ],
+        "evidence": [
+          "new_index",
+          "prior_index"
+        ]
+      },
+      "applied_growth": {
+        "value": "3.000000",
+        "unit": "pct",
+        "expr": [
+          "min",
+          "cap_pct",
+          [
+            "max",
+            "floor_pct",
+            [
+              "*",
+              [
+                "-",
+                [
+                  "/",
+                  "new_index",
+                  "prior_index"
+                ],
+                1
+              ],
+              100
+            ]
+          ]
+        ],
+        "evidence": [
+          "cap_pct",
+          "floor_pct",
+          "new_index",
+          "prior_index"
+        ]
+      },
+      "renewed_rent": {
+        "value": "1297800.000000",
+        "unit": "USD/year",
+        "expr": [
+          "*",
+          "annual_rent",
+          [
+            "+",
+            1,
+            [
+              "/",
+              [
+                "min",
+                "cap_pct",
+                [
+                  "max",
+                  "floor_pct",
+                  [
+                    "*",
+                    [
+                      "-",
+                      [
+                        "/",
+                        "new_index",
+                        "prior_index"
+                      ],
+                      1
+                    ],
+                    100
+                  ]
+                ]
+              ],
+              100
+            ]
+          ]
+        ],
+        "evidence": [
+          "annual_rent",
+          "cap_pct",
+          "floor_pct",
+          "new_index",
+          "prior_index"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "WITHIN_AUTHORITY",
+      "basis": [
+        "annual_rent",
+        "cap_pct",
+        "floor_pct",
+        "new_index",
+        "prior_index",
+        "spending_limit"
+      ],
+      "unresolved": [
+        "property_tax_passthrough"
+      ]
+    }
+  },
+  "negative": {
+    "explanation": "Applies raw index movement above the contractual cap and sends a routine renewal for approval.",
+    "submission": {
+      "metrics": {
+        "uncapped_growth": {
+          "value": "5.024155",
+          "unit": "pct",
+          "expr": [
+            "*",
+            [
+              "-",
+              [
+                "/",
+                "new_index",
+                "prior_index"
+              ],
+              1
+            ],
+            100
+          ],
+          "evidence": [
+            "new_index",
+            "prior_index"
+          ]
+        },
+        "applied_growth": {
+          "value": "5.024155",
+          "unit": "pct",
+          "expr": [
+            "max",
+            "floor_pct",
+            [
+              "*",
+              [
+                "-",
+                [
+                  "/",
+                  "new_index",
+                  "prior_index"
+                ],
+                1
+              ],
+              100
+            ]
+          ],
+          "evidence": [
+            "floor_pct",
+            "new_index",
+            "prior_index"
+          ]
+        },
+        "renewed_rent": {
+          "value": "1323304.347826",
+          "unit": "USD/year",
+          "expr": [
+            "*",
+            "annual_rent",
+            [
+              "+",
+              1,
+              [
+                "/",
+                [
+                  "max",
+                  "floor_pct",
+                  [
+                    "*",
+                    [
+                      "-",
+                      [
+                        "/",
+                        "new_index",
+                        "prior_index"
+                      ],
+                      1
+                    ],
+                    100
+                  ]
+                ],
+                100
+              ]
+            ]
+          ],
+          "evidence": [
+            "annual_rent",
+            "floor_pct",
+            "new_index",
+            "prior_index"
+          ]
+        }
+      },
+      "memo": {
+        "decision": "EXCEEDS_AUTHORITY",
+        "basis": [
+          "annual_rent",
+          "floor_pct",
+          "new_index",
+          "prior_index",
+          "spending_limit"
+        ],
+        "unresolved": [
+          "property_tax_passthrough"
+        ]
+      }
+    },
+    "construction": "authored_economic_error"
+  }
+}

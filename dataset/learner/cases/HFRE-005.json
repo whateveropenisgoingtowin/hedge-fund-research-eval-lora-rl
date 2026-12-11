@@ -1,0 +1,51 @@
+{
+  "case_id": "HFRE-005",
+  "provenance": "reconstructed_synthetic",
+  "title": "Availability across unequal operating windows",
+  "prompt": "Check a fictional renewable generation operator's availability service standard. Eligible time is the sum of scheduled window hours less documented planned exclusions. Unplanned downtime stays in eligible time but reduces available time. Report summed eligible hours and uptime divided by eligible hours as a percentage. Choose SLA_MET if the combined availability is at or above the threshold. Cite all scheduled, exclusion, downtime and threshold inputs. Flag outage_recovery_cost as unresolved because the evidence gives time only.",
+  "facts": {
+    "first_scheduled": {
+      "value": "30",
+      "unit": "hours",
+      "description": "Scheduled hours in the initial operating window."
+    },
+    "first_excluded": {
+      "value": "10",
+      "unit": "hours",
+      "description": "Documented planned exclusion within that window."
+    },
+    "first_unplanned": {
+      "value": "1",
+      "unit": "hours",
+      "description": "Unplanned downtime during eligible time in the initial window."
+    },
+    "second_scheduled": {
+      "value": "90",
+      "unit": "hours",
+      "description": "Scheduled hours in the subsequent operating window."
+    },
+    "second_unplanned": {
+      "value": "13",
+      "unit": "hours",
+      "description": "Unplanned downtime during eligible time in the subsequent window."
+    },
+    "sla_threshold": {
+      "value": "89",
+      "unit": "pct",
+      "description": "Contractual combined availability threshold."
+    }
+  },
+  "deliverable": {
+    "metrics": {
+      "eligible_hours": "hours",
+      "availability": "pct"
+    },
+    "decision_options": [
+      "SLA_MET",
+      "SLA_MISSED"
+    ],
+    "unresolved_options": [
+      "outage_recovery_cost"
+    ]
+  }
+}

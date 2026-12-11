@@ -1,0 +1,55 @@
+{
+  "stage": 1,
+  "as_of": "2030-06-30",
+  "entities": [
+    {
+      "name": "Aster Vale Instruments",
+      "decision": "include",
+      "target_revenue_share": 70.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json"
+      ],
+      "reason": "Own listed share and revenue threshold met; parental control alone is not an exclusion."
+    },
+    {
+      "name": "Birch Quay Photonics",
+      "decision": "exclude",
+      "target_revenue_share": 60.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json"
+      ],
+      "reason": "Own listed share not established in supplied records, or revenue threshold not met."
+    },
+    {
+      "name": "Cobalt Grove Optics",
+      "decision": "exclude",
+      "target_revenue_share": 70.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json"
+      ],
+      "reason": "Own listed share not established in supplied records, or revenue threshold not met."
+    },
+    {
+      "name": "Dune Harbor Logistics",
+      "decision": "exclude",
+      "target_revenue_share": 15.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json"
+      ],
+      "reason": "Own listed share not established in supplied records, or revenue threshold not met."
+    }
+  ],
+  "changes": [],
+  "conclusion": "Included entities: Aster Vale Instruments.",
+  "included_entities": [
+    "Aster Vale Instruments"
+  ]
+}

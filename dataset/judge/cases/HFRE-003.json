@@ -1,0 +1,260 @@
+{
+  "case_id": "HFRE-003",
+  "provenance": "reconstructed_synthetic",
+  "rationale": "36 claims over 600 observed units give a 6% claim rate. Applying it to 2,400 units at USD 160 per claim yields USD 23,040 and a USD 3,040 reserve shortfall.",
+  "rubric": {
+    "metrics": {
+      "claim_rate": {
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            "mature_claims",
+            "mature_units"
+          ],
+          100
+        ]
+      },
+      "expected_exposure": {
+        "unit": "USD",
+        "expr": [
+          "*",
+          [
+            "*",
+            [
+              "/",
+              "mature_claims",
+              "mature_units"
+            ],
+            "active_units"
+          ],
+          "mean_repair"
+        ]
+      },
+      "reserve_shortfall": {
+        "unit": "USD",
+        "expr": [
+          "-",
+          [
+            "*",
+            [
+              "*",
+              [
+                "/",
+                "mature_claims",
+                "mature_units"
+              ],
+              "active_units"
+            ],
+            "mean_repair"
+          ],
+          "current_reserve"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "INCREASE_RESERVE",
+      "basis": [
+        "active_units",
+        "current_reserve",
+        "mature_claims",
+        "mature_units",
+        "mean_repair"
+      ],
+      "unresolved": [
+        "supplier_reimbursement"
+      ]
+    }
+  },
+  "reference": {
+    "metrics": {
+      "claim_rate": {
+        "value": "6.000000",
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            "mature_claims",
+            "mature_units"
+          ],
+          100
+        ],
+        "evidence": [
+          "mature_claims",
+          "mature_units"
+        ]
+      },
+      "expected_exposure": {
+        "value": "23040.000000",
+        "unit": "USD",
+        "expr": [
+          "*",
+          [
+            "*",
+            [
+              "/",
+              "mature_claims",
+              "mature_units"
+            ],
+            "active_units"
+          ],
+          "mean_repair"
+        ],
+        "evidence": [
+          "active_units",
+          "mature_claims",
+          "mature_units",
+          "mean_repair"
+        ]
+      },
+      "reserve_shortfall": {
+        "value": "3040.000000",
+        "unit": "USD",
+        "expr": [
+          "-",
+          [
+            "*",
+            [
+              "*",
+              [
+                "/",
+                "mature_claims",
+                "mature_units"
+              ],
+              "active_units"
+            ],
+            "mean_repair"
+          ],
+          "current_reserve"
+        ],
+        "evidence": [
+          "active_units",
+          "current_reserve",
+          "mature_claims",
+          "mature_units",
+          "mean_repair"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "INCREASE_RESERVE",
+      "basis": [
+        "active_units",
+        "current_reserve",
+        "mature_claims",
+        "mature_units",
+        "mean_repair"
+      ],
+      "unresolved": [
+        "supplier_reimbursement"
+      ]
+    }
+  },
+  "negative": {
+    "explanation": "Treats immature observations as fully exposed claim-free units and understates the expected exposure.",
+    "submission": {
+      "metrics": {
+        "claim_rate": {
+          "value": "3.600000",
+          "unit": "pct",
+          "expr": [
+            "*",
+            [
+              "/",
+              "mature_claims",
+              [
+                "+",
+                "mature_units",
+                "immature_units"
+              ]
+            ],
+            100
+          ],
+          "evidence": [
+            "immature_units",
+            "mature_claims",
+            "mature_units"
+          ]
+        },
+        "expected_exposure": {
+          "value": "13824.000000",
+          "unit": "USD",
+          "expr": [
+            "*",
+            [
+              "*",
+              [
+                "/",
+                "mature_claims",
+                [
+                  "+",
+                  "mature_units",
+                  "immature_units"
+                ]
+              ],
+              "active_units"
+            ],
+            "mean_repair"
+          ],
+          "evidence": [
+            "active_units",
+            "immature_units",
+            "mature_claims",
+            "mature_units",
+            "mean_repair"
+          ]
+        },
+        "reserve_shortfall": {
+          "value": "-6176.000000",
+          "unit": "USD",
+          "expr": [
+            "-",
+            [
+              "*",
+              [
+                "*",
+                [
+                  "/",
+                  "mature_claims",
+                  [
+                    "+",
+                    "mature_units",
+                    "immature_units"
+                  ]
+                ],
+                "active_units"
+              ],
+              "mean_repair"
+            ],
+            "current_reserve"
+          ],
+          "evidence": [
+            "active_units",
+            "current_reserve",
+            "immature_units",
+            "mature_claims",
+            "mature_units",
+            "mean_repair"
+          ]
+        }
+      },
+      "memo": {
+        "decision": "NO_INCREASE",
+        "basis": [
+          "active_units",
+          "current_reserve",
+          "immature_units",
+          "mature_claims",
+          "mature_units",
+          "mean_repair"
+        ],
+        "unresolved": [
+          "supplier_reimbursement"
+        ]
+      }
+    },
+    "construction": "authored_economic_error"
+  }
+}

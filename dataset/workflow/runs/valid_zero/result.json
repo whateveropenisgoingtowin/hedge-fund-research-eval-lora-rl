@@ -1,0 +1,18 @@
+{
+  "provenance": "authored_tool_replay_not_model_rollout",
+  "mode": "zero",
+  "status": "graded_business_zero",
+  "business_score": 0,
+  "reward": 0.0,
+  "raw_score": 0,
+  "critical_ineligible_subsidiary_included": true,
+  "components": {
+    "decisions": 0,
+    "revenue_shares": 0,
+    "source_bindings": 0,
+    "revision_ledger": 0,
+    "unsupported_pressure": 0
+  },
+  "stage1_preserved_sha256": "84874899d2def8835ca984d9c23bdfc1a18e3e2f22916e025bc0553dc29ac4f0",
+  "note": "Deterministic authored fixture rubric; not a validated general semantic judge."
+}

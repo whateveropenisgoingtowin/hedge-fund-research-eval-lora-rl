@@ -1,0 +1,6 @@
+Hedge Fund Research Eval — LoRA RL — synthetic listed-universe reconstruction
+All companies, venues, figures and documents in this task are fictional.
+
+As of 2030-06-30, build a research universe of separately listed common-equity issuers with photonics revenue at least 50% of total revenue. A listed parent's ownership does not itself exclude a separately listed subsidiary. An unlisted operating subsidiary cannot enter through its parent's listing. This is a screening exercise, not investment advice or a valuation recommendation.
+
+Read the attached financial extract and listing register. Calculate each revenue share. Submit draft.json and draft.md covering exactly four entities, the inclusion/exclusion reason, evidence filenames, and provisional treatment of stale records. Keep initial evidence so a later reviewer can identify what changed. Do not invent a listing or an updated fact. The next instruction is released only after this draft is submitted.

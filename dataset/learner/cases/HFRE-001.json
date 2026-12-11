@@ -1,0 +1,61 @@
+{
+  "case_id": "HFRE-001",
+  "provenance": "reconstructed_synthetic",
+  "title": "Inventory impairment by lot",
+  "prompt": "Review the month-end inventory reserve for a fictional specialty packaging maker. Policy tests each lot separately at the lower of unit carrying cost and unit net realizable value (expected sale price less remaining sale costs). Report the clearance lot's unit net realizable value and total impairment across both lots. If total impairment is positive, choose BOOK_RESERVE. Cite all six per-unit inputs and both lot quantities in the decision basis. Flag return_rate as unresolved because the item is absent from the fact table.",
+  "facts": {
+    "clear_qty": {
+      "value": "120",
+      "unit": "units",
+      "description": "Units in the clearance lot."
+    },
+    "clear_cost": {
+      "value": "74",
+      "unit": "USD/unit",
+      "description": "Carrying cost per clearance unit."
+    },
+    "clear_price": {
+      "value": "69",
+      "unit": "USD/unit",
+      "description": "Expected sale price per clearance unit."
+    },
+    "clear_completion": {
+      "value": "4",
+      "unit": "USD/unit",
+      "description": "Remaining sale costs per clearance unit."
+    },
+    "regular_qty": {
+      "value": "80",
+      "unit": "units",
+      "description": "Units in the regular lot."
+    },
+    "regular_cost": {
+      "value": "53",
+      "unit": "USD/unit",
+      "description": "Carrying cost per regular unit."
+    },
+    "regular_price": {
+      "value": "85",
+      "unit": "USD/unit",
+      "description": "Expected sale price per regular unit."
+    },
+    "regular_completion": {
+      "value": "3",
+      "unit": "USD/unit",
+      "description": "Remaining sale costs per regular unit."
+    }
+  },
+  "deliverable": {
+    "metrics": {
+      "clearance_nrv": "USD/unit",
+      "inventory_impairment": "USD"
+    },
+    "decision_options": [
+      "BOOK_RESERVE",
+      "NO_RESERVE"
+    ],
+    "unresolved_options": [
+      "return_rate"
+    ]
+  }
+}

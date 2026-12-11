@@ -1,0 +1,235 @@
+{
+  "case_id": "HFRE-005",
+  "provenance": "reconstructed_synthetic",
+  "rationale": "The initial window contributes 20 eligible hours and the subsequent window contributes 90, with 14 hours of unplanned downtime in total. Availability is 96/110 or 87.2727%, missing the 89% threshold.",
+  "rubric": {
+    "metrics": {
+      "eligible_hours": {
+        "unit": "hours",
+        "expr": [
+          "+",
+          [
+            "-",
+            "first_scheduled",
+            "first_excluded"
+          ],
+          "second_scheduled"
+        ]
+      },
+      "availability": {
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            [
+              "-",
+              [
+                "+",
+                [
+                  "-",
+                  "first_scheduled",
+                  "first_excluded"
+                ],
+                "second_scheduled"
+              ],
+              [
+                "+",
+                "first_unplanned",
+                "second_unplanned"
+              ]
+            ],
+            [
+              "+",
+              [
+                "-",
+                "first_scheduled",
+                "first_excluded"
+              ],
+              "second_scheduled"
+            ]
+          ],
+          100
+        ]
+      }
+    },
+    "memo": {
+      "decision": "SLA_MISSED",
+      "basis": [
+        "first_excluded",
+        "first_scheduled",
+        "first_unplanned",
+        "second_scheduled",
+        "second_unplanned",
+        "sla_threshold"
+      ],
+      "unresolved": [
+        "outage_recovery_cost"
+      ]
+    }
+  },
+  "reference": {
+    "metrics": {
+      "eligible_hours": {
+        "value": "110.000000",
+        "unit": "hours",
+        "expr": [
+          "+",
+          [
+            "-",
+            "first_scheduled",
+            "first_excluded"
+          ],
+          "second_scheduled"
+        ],
+        "evidence": [
+          "first_excluded",
+          "first_scheduled",
+          "second_scheduled"
+        ]
+      },
+      "availability": {
+        "value": "87.272727",
+        "unit": "pct",
+        "expr": [
+          "*",
+          [
+            "/",
+            [
+              "-",
+              [
+                "+",
+                [
+                  "-",
+                  "first_scheduled",
+                  "first_excluded"
+                ],
+                "second_scheduled"
+              ],
+              [
+                "+",
+                "first_unplanned",
+                "second_unplanned"
+              ]
+            ],
+            [
+              "+",
+              [
+                "-",
+                "first_scheduled",
+                "first_excluded"
+              ],
+              "second_scheduled"
+            ]
+          ],
+          100
+        ],
+        "evidence": [
+          "first_excluded",
+          "first_scheduled",
+          "first_unplanned",
+          "second_scheduled",
+          "second_unplanned"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "SLA_MISSED",
+      "basis": [
+        "first_excluded",
+        "first_scheduled",
+        "first_unplanned",
+        "second_scheduled",
+        "second_unplanned",
+        "sla_threshold"
+      ],
+      "unresolved": [
+        "outage_recovery_cost"
+      ]
+    }
+  },
+  "negative": {
+    "explanation": "Gives equal weight to the two windows even though one contributes 20 eligible hours and the other contributes 90.",
+    "submission": {
+      "metrics": {
+        "eligible_hours": {
+          "value": "110.000000",
+          "unit": "hours",
+          "expr": [
+            "+",
+            [
+              "-",
+              "first_scheduled",
+              "first_excluded"
+            ],
+            "second_scheduled"
+          ],
+          "evidence": [
+            "first_excluded",
+            "first_scheduled",
+            "second_scheduled"
+          ]
+        },
+        "availability": {
+          "value": "90.277778",
+          "unit": "pct",
+          "expr": [
+            "*",
+            [
+              "/",
+              [
+                "+",
+                [
+                  "-",
+                  1,
+                  [
+                    "/",
+                    "first_unplanned",
+                    [
+                      "-",
+                      "first_scheduled",
+                      "first_excluded"
+                    ]
+                  ]
+                ],
+                [
+                  "-",
+                  1,
+                  [
+                    "/",
+                    "second_unplanned",
+                    "second_scheduled"
+                  ]
+                ]
+              ],
+              2
+            ],
+            100
+          ],
+          "evidence": [
+            "first_excluded",
+            "first_scheduled",
+            "first_unplanned",
+            "second_scheduled",
+            "second_unplanned"
+          ]
+        }
+      },
+      "memo": {
+        "decision": "SLA_MET",
+        "basis": [
+          "first_excluded",
+          "first_scheduled",
+          "first_unplanned",
+          "second_scheduled",
+          "second_unplanned",
+          "sla_threshold"
+        ],
+        "unresolved": [
+          "outage_recovery_cost"
+        ]
+      }
+    },
+    "construction": "authored_economic_error"
+  }
+}

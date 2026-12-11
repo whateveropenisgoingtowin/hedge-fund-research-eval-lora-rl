@@ -1,0 +1,27 @@
+{
+  "document": "Synthetic security register",
+  "record_as_of": "2030-05-31",
+  "entities": {
+    "Aster Vale Instruments": {
+      "independently_listed": true,
+      "instrument": "own common shares",
+      "venue": "Fictional North Harbor Exchange",
+      "parent_voting_control_percent": 61
+    },
+    "Birch Quay Photonics": {
+      "independently_listed": false,
+      "instrument": "unlisted operating company",
+      "parent_voting_control_percent": 100
+    },
+    "Cobalt Grove Optics": {
+      "independently_listed": false,
+      "instrument": "unlisted operating subsidiary",
+      "parent_has_separate_listed_shares": true
+    },
+    "Dune Harbor Logistics": {
+      "independently_listed": true,
+      "instrument": "own common shares",
+      "venue": "Fictional North Harbor Exchange"
+    }
+  }
+}

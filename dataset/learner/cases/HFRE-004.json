@@ -1,0 +1,52 @@
+{
+  "case_id": "HFRE-004",
+  "provenance": "reconstructed_synthetic",
+  "title": "Annual lease escalator with a contractual cap",
+  "prompt": "A fictional cold-storage site renews its lease. The renewal clause uses year-over-year index growth with a floor and cap, both expressed in percentage points. Apply the resulting growth rate once to the base annual rent. Report uncapped growth, applied growth and renewed annual rent. Choose WITHIN_AUTHORITY when renewed rent is at or below the annual spending limit. The decision basis should cite all six inputs. Flag property_tax_passthrough as unresolved because the lease summary does not specify it.",
+  "facts": {
+    "prior_index": {
+      "value": "103.5",
+      "unit": "index_points",
+      "description": "Reference index at last year's reset."
+    },
+    "new_index": {
+      "value": "108.7",
+      "unit": "index_points",
+      "description": "Same reference index at renewal."
+    },
+    "floor_pct": {
+      "value": "1",
+      "unit": "pct",
+      "description": "Minimum contractual reset percentage."
+    },
+    "cap_pct": {
+      "value": "3",
+      "unit": "pct",
+      "description": "Maximum contractual reset percentage."
+    },
+    "annual_rent": {
+      "value": "1260000",
+      "unit": "USD/year",
+      "description": "Contractual rent before renewal."
+    },
+    "spending_limit": {
+      "value": "1300000",
+      "unit": "USD/year",
+      "description": "Annual rent authority before tax pass-through."
+    }
+  },
+  "deliverable": {
+    "metrics": {
+      "uncapped_growth": "pct",
+      "applied_growth": "pct",
+      "renewed_rent": "USD/year"
+    },
+    "decision_options": [
+      "WITHIN_AUTHORITY",
+      "EXCEEDS_AUTHORITY"
+    ],
+    "unresolved_options": [
+      "property_tax_passthrough"
+    ]
+  }
+}

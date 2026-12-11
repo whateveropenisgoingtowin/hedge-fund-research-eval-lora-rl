@@ -1,0 +1,52 @@
+{
+  "case_id": "HFRE-006",
+  "provenance": "reconstructed_synthetic",
+  "title": "Incremental conversion under randomized assignment",
+  "prompt": "A fictional commerce company tested an onboarding change. Use intention-to-treat: keep every randomly assigned account in its original denominator, whether or not it opened the feature. Report treatment and control conversion percentages and treatment minus control in percentage points. Choose POINT_TARGET_MET only when the difference reaches the specified threshold. Cite the counts of assignments and purchases and the threshold. Flag retained_customer_value as unresolved because the follow-up only covers first purchase.",
+  "facts": {
+    "test_assigned": {
+      "value": "1050",
+      "unit": "accounts",
+      "description": "Accounts randomly assigned to the test."
+    },
+    "test_opened": {
+      "value": "650",
+      "unit": "accounts",
+      "description": "Assigned test accounts that opened the feature."
+    },
+    "test_bought": {
+      "value": "84",
+      "unit": "accounts",
+      "description": "Assigned test accounts that made a first purchase."
+    },
+    "control_assigned": {
+      "value": "1000",
+      "unit": "accounts",
+      "description": "Accounts randomly assigned to control."
+    },
+    "control_bought": {
+      "value": "66",
+      "unit": "accounts",
+      "description": "Assigned control accounts that made a first purchase."
+    },
+    "rollout_target": {
+      "value": "1.5",
+      "unit": "percentage_points",
+      "description": "Minimum intention-to-treat point-estimate lift required for the business threshold."
+    }
+  },
+  "deliverable": {
+    "metrics": {
+      "test_conversion": "pct",
+      "control_conversion": "pct",
+      "conversion_lift": "percentage_points"
+    },
+    "decision_options": [
+      "POINT_TARGET_MET",
+      "POINT_TARGET_MISSED"
+    ],
+    "unresolved_options": [
+      "retained_customer_value"
+    ]
+  }
+}

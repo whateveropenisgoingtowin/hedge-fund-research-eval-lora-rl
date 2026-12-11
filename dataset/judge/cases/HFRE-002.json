@@ -1,0 +1,223 @@
+{
+  "case_id": "HFRE-002",
+  "provenance": "reconstructed_synthetic",
+  "rationale": "The forward portion is USD 272,000 and the open portion is USD 216,000. With the fee, USD 488,600 leaves USD 1,400 of headroom.",
+  "rubric": {
+    "metrics": {
+      "cash_cost": {
+        "unit": "USD",
+        "expr": [
+          "+",
+          [
+            "+",
+            [
+              "*",
+              "hedged_jpy",
+              "forward_rate"
+            ],
+            [
+              "*",
+              [
+                "-",
+                "invoice_jpy",
+                "hedged_jpy"
+              ],
+              "spot_rate"
+            ]
+          ],
+          "bank_fee"
+        ]
+      },
+      "headroom": {
+        "unit": "USD",
+        "expr": [
+          "-",
+          "cash_budget",
+          [
+            "+",
+            [
+              "+",
+              [
+                "*",
+                "hedged_jpy",
+                "forward_rate"
+              ],
+              [
+                "*",
+                [
+                  "-",
+                  "invoice_jpy",
+                  "hedged_jpy"
+                ],
+                "spot_rate"
+              ]
+            ],
+            "bank_fee"
+          ]
+        ]
+      }
+    },
+    "memo": {
+      "decision": "INSIDE_BUDGET",
+      "basis": [
+        "bank_fee",
+        "cash_budget",
+        "forward_rate",
+        "hedged_jpy",
+        "invoice_jpy",
+        "spot_rate"
+      ],
+      "unresolved": [
+        "peak_margin_cash"
+      ]
+    }
+  },
+  "reference": {
+    "metrics": {
+      "cash_cost": {
+        "value": "488600.000000",
+        "unit": "USD",
+        "expr": [
+          "+",
+          [
+            "+",
+            [
+              "*",
+              "hedged_jpy",
+              "forward_rate"
+            ],
+            [
+              "*",
+              [
+                "-",
+                "invoice_jpy",
+                "hedged_jpy"
+              ],
+              "spot_rate"
+            ]
+          ],
+          "bank_fee"
+        ],
+        "evidence": [
+          "bank_fee",
+          "forward_rate",
+          "hedged_jpy",
+          "invoice_jpy",
+          "spot_rate"
+        ]
+      },
+      "headroom": {
+        "value": "1400.000000",
+        "unit": "USD",
+        "expr": [
+          "-",
+          "cash_budget",
+          [
+            "+",
+            [
+              "+",
+              [
+                "*",
+                "hedged_jpy",
+                "forward_rate"
+              ],
+              [
+                "*",
+                [
+                  "-",
+                  "invoice_jpy",
+                  "hedged_jpy"
+                ],
+                "spot_rate"
+              ]
+            ],
+            "bank_fee"
+          ]
+        ],
+        "evidence": [
+          "bank_fee",
+          "cash_budget",
+          "forward_rate",
+          "hedged_jpy",
+          "invoice_jpy",
+          "spot_rate"
+        ]
+      }
+    },
+    "memo": {
+      "decision": "INSIDE_BUDGET",
+      "basis": [
+        "bank_fee",
+        "cash_budget",
+        "forward_rate",
+        "hedged_jpy",
+        "invoice_jpy",
+        "spot_rate"
+      ],
+      "unresolved": [
+        "peak_margin_cash"
+      ]
+    }
+  },
+  "negative": {
+    "explanation": "Prices every yen at spot, erasing the benefit of the already committed forward.",
+    "submission": {
+      "metrics": {
+        "cash_cost": {
+          "value": "504600.000000",
+          "unit": "USD",
+          "expr": [
+            "+",
+            [
+              "*",
+              "invoice_jpy",
+              "spot_rate"
+            ],
+            "bank_fee"
+          ],
+          "evidence": [
+            "bank_fee",
+            "invoice_jpy",
+            "spot_rate"
+          ]
+        },
+        "headroom": {
+          "value": "-14600.000000",
+          "unit": "USD",
+          "expr": [
+            "-",
+            "cash_budget",
+            [
+              "+",
+              [
+                "*",
+                "invoice_jpy",
+                "spot_rate"
+              ],
+              "bank_fee"
+            ]
+          ],
+          "evidence": [
+            "bank_fee",
+            "cash_budget",
+            "invoice_jpy",
+            "spot_rate"
+          ]
+        }
+      },
+      "memo": {
+        "decision": "ABOVE_BUDGET",
+        "basis": [
+          "bank_fee",
+          "cash_budget",
+          "invoice_jpy",
+          "spot_rate"
+        ],
+        "unresolved": [
+          "peak_margin_cash"
+        ]
+      }
+    },
+    "construction": "authored_economic_error"
+  }
+}

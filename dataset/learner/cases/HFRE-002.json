@@ -1,0 +1,51 @@
+{
+  "case_id": "HFRE-002",
+  "provenance": "reconstructed_synthetic",
+  "title": "Cash budget for a partially hedged invoice",
+  "prompt": "A fictional manufacturer owes one yen invoice next month. The committed deliverable forward pays for part of the yen, so use its contracted rate on the covered notional. Value the remaining yen at the current planning spot rate and add the fee once. Report USD cash cost and positive headroom or negative shortfall. Choose INSIDE_BUDGET for nonnegative headroom. Cite the six inputs to the budget decision and flag peak_margin_cash as unresolved because the bank has not supplied the margin terms.",
+  "facts": {
+    "invoice_jpy": {
+      "value": "70000000",
+      "unit": "JPY",
+      "description": "Acquisition payment in yen."
+    },
+    "hedged_jpy": {
+      "value": "40000000",
+      "unit": "JPY",
+      "description": "JPY amount covered by the existing deliverable forward."
+    },
+    "forward_rate": {
+      "value": "0.0068",
+      "unit": "USD/JPY",
+      "description": "Contractual conversion rate for the hedged notional."
+    },
+    "spot_rate": {
+      "value": "0.0072",
+      "unit": "USD/JPY",
+      "description": "Planning spot rate for the open amount."
+    },
+    "bank_fee": {
+      "value": "600",
+      "unit": "USD",
+      "description": "Fixed settlement fee."
+    },
+    "cash_budget": {
+      "value": "490000",
+      "unit": "USD",
+      "description": "USD cash budget for the invoice and fee."
+    }
+  },
+  "deliverable": {
+    "metrics": {
+      "cash_cost": "USD",
+      "headroom": "USD"
+    },
+    "decision_options": [
+      "INSIDE_BUDGET",
+      "ABOVE_BUDGET"
+    ],
+    "unresolved_options": [
+      "peak_margin_cash"
+    ]
+  }
+}

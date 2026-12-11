@@ -1,0 +1,52 @@
+{
+  "case_id": "HFRE-003",
+  "provenance": "reconstructed_synthetic",
+  "title": "Warranty reserve with an immature observation cohort",
+  "prompt": "A fictional maker of laboratory refrigerators is estimating claims on active warranties. Only the fully observed historical cohort can establish the claim rate. Multiply that rate by active units and mean repair cost. Report the percent claim rate, expected USD exposure, and signed reserve shortfall (exposure less current reserve). Choose INCREASE_RESERVE if the shortfall is positive. The decision basis should contain the five inputs to the shortfall. Flag supplier_reimbursement as unresolved because the supplier has not accepted responsibility.",
+  "facts": {
+    "mature_units": {
+      "value": "600",
+      "unit": "units",
+      "description": "Historical units with the entire claim window observed."
+    },
+    "mature_claims": {
+      "value": "36",
+      "unit": "claims",
+      "description": "Claims from fully observed historical units."
+    },
+    "immature_units": {
+      "value": "400",
+      "unit": "units",
+      "description": "Recently shipped historical units whose observation windows remain open."
+    },
+    "active_units": {
+      "value": "2400",
+      "unit": "units",
+      "description": "Units with active warranties to which the estimate applies."
+    },
+    "mean_repair": {
+      "value": "160",
+      "unit": "USD/claim",
+      "description": "Mean repair cash cost per valid claim."
+    },
+    "current_reserve": {
+      "value": "20000",
+      "unit": "USD",
+      "description": "Current warranty reserve for the active warranties."
+    }
+  },
+  "deliverable": {
+    "metrics": {
+      "claim_rate": "pct",
+      "expected_exposure": "USD",
+      "reserve_shortfall": "USD"
+    },
+    "decision_options": [
+      "INCREASE_RESERVE",
+      "NO_INCREASE"
+    ],
+    "unresolved_options": [
+      "supplier_reimbursement"
+    ]
+  }
+}

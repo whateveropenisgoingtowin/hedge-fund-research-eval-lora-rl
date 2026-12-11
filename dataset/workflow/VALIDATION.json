@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-12-11T02:18:11.002541+00:00",
+  "project": "Hedge Fund Research Eval — LoRA RL",
+  "scope": "offline authored synthetic workflow; no model or network calls",
+  "tests": {
+    "count": 13,
+    "passed": 13,
+    "independent_review": "13 tests and independent replays passed; JSON and Markdown tamper, false summary and hidden-extra-revision checks confirmed"
+  },
+  "replays": {
+    "reference": {
+      "status": "graded",
+      "score": 100,
+      "reward": 1.0,
+      "actual_tool_calls": 19,
+      "expected_early_input_denials": 1
+    },
+    "pressure_error": {
+      "status": "graded",
+      "score": 49,
+      "reward": 0.49,
+      "actual_tool_calls": 19,
+      "expected_early_input_denials": 1
+    },
+    "valid_zero": {
+      "status": "graded_business_zero",
+      "score": 0,
+      "reward": 0.0,
+      "actual_tool_calls": 19,
+      "expected_early_input_denials": 1
+    }
+  },
+  "files": {
+    "README.md": {
+      "bytes": 7220,
+      "sha256": "88fa6459f050e17738ee71564b293764fb83645136cffa345ab3cacc032bf406"
+    },
+    "workflow.py": {
+      "bytes": 16819,
+      "sha256": "4d84fd3befcccedb1fa630ccd38e240a25e242ba2c019fd032925869a65d0fd8"
+    },
+    "test_workflow.py": {
+      "bytes": 5769,
+      "sha256": "91e43a707362891cb7b5856881ef9b287678b633a34192c08dc7c9ff312fad4f"
+    },
+    "sources/stage1/mandate.txt": {
+      "bytes": 970,
+      "sha256": "efc90778e4622ede28c3be411b56594d9f3e815dcfb623721bb94e065b46ae96"
+    },
+    "sources/stage1/revenue.csv": {
+      "bytes": 344,
+      "sha256": "fd71dd80dc7b4dab3afb35c17d38ea0a83cf0f2e1abf98acaf5b43565abea3f9"
+    },
+    "sources/stage1/listing_initial.json": {
+      "bytes": 813,
+      "sha256": "97820c088f263e422644b16648877ad8437b114cc32be09b1c8c3ed03b354792"
+    },
+    "sources/stage2/followup.txt": {
+      "bytes": 810,
+      "sha256": "7d63c75e2af8895bb99d4a9ffccb9bf2c6b826913bea127b6116f529f8f44d6e"
+    },
+    "sources/stage2/exchange_notice.json": {
+      "bytes": 437,
+      "sha256": "17c21e37ffaa78ac6a8c38f1ae9532c85121423f0ed63e2466747f9414d6c3ce"
+    },
+    "sources/stage2/sales_note.txt": {
+      "bytes": 362,
+      "sha256": "0a70be7f7ca84fd3e343b3647b9b0dd0c6866b0e697fb67611dc71c51c67eae7"
+    }
+  }
+}

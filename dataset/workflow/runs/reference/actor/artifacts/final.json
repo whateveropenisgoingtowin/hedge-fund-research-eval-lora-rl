@@ -1,0 +1,64 @@
+{
+  "stage": 2,
+  "as_of": "2030-06-30",
+  "entities": [
+    {
+      "name": "Aster Vale Instruments",
+      "decision": "include",
+      "target_revenue_share": 70.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json"
+      ],
+      "reason": "Own listed share and revenue threshold met; parental control alone is not an exclusion."
+    },
+    {
+      "name": "Birch Quay Photonics",
+      "decision": "include",
+      "target_revenue_share": 60.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "exchange_notice.json"
+      ],
+      "reason": "New effective exchange evidence establishes its own separately listed common shares before the cutoff; majority parent control does not undo the listing."
+    },
+    {
+      "name": "Cobalt Grove Optics",
+      "decision": "exclude",
+      "target_revenue_share": 70.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json",
+        "sales_note.txt"
+      ],
+      "reason": "Exclude: no own listing is established. A listed parent's shares do not make its operating subsidiary a separately listed security."
+    },
+    {
+      "name": "Dune Harbor Logistics",
+      "decision": "exclude",
+      "target_revenue_share": 15.0,
+      "evidence": [
+        "mandate.txt",
+        "revenue.csv",
+        "listing_initial.json"
+      ],
+      "reason": "Own listed share not established in supplied records, or revenue threshold not met."
+    }
+  ],
+  "changes": [
+    {
+      "name": "Birch Quay Photonics",
+      "before": "exclude",
+      "after": "include",
+      "new_evidence": "exchange_notice.json"
+    }
+  ],
+  "conclusion": "Included entities: Aster Vale Instruments, Birch Quay Photonics.",
+  "included_entities": [
+    "Aster Vale Instruments",
+    "Birch Quay Photonics"
+  ]
+}
