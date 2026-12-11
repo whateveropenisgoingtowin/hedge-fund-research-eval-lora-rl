@@ -1,0 +1,17 @@
+
+.review-page [hidden]{display:none!important}
+.review-page .top-inner{max-width:1200px}
+.case-heading h2{margin-bottom:0}
+.case-heading .evidence-note{margin:.7rem 0 0;color:var(--muted);font-size:.92rem}
+.review-intro p{max-width:56rem}
+.attachment-body .table-wrap,.original-prose .table-wrap{overflow:auto;max-width:100%;margin:.6rem 0 1rem}
+.attachment-body .table-wrap table{font-size:.82rem;white-space:nowrap}
+.attachment-body pre{max-height:24rem;overflow:auto}
+.attachment-body .file-link{display:inline-block;margin-bottom:.6rem}
+.attachment-body .path-detail{display:block;margin-bottom:.65rem;font-size:.8rem;color:var(--muted)}
+.attachment summary{overflow-wrap:anywhere}
+.attachment[open]>summary{background:#e9f2ec}
+.attachment-body .preview-note{font-size:.82rem;color:var(--muted)}
+.attachment-group+.attachment-group{margin-top:1.2rem}
+.attachment-group h4{margin:.15rem 0 .5rem}
+.attachment-body img{max-width:100%;height:auto}

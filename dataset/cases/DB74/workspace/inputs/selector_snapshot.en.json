@@ -1,0 +1,98 @@
+{
+  "model": {
+    "label": "Model",
+    "choices": [
+      "Inkstone Flagship",
+      "Inkstone Lite"
+    ],
+    "detail": "There are no complete comparable Inkstone Lite observations in the snapshot."
+  },
+  "scenario": {
+    "label": "Scenario",
+    "choices": [
+      "Agentic",
+      "1K/1K",
+      "1K/8K",
+      "8K/1K"
+    ],
+    "detail": "Fixed-length presets give input length followed by output length."
+  },
+  "percentile": {
+    "label": "Latency percentile",
+    "choices": [
+      "p75",
+      "p90"
+    ],
+    "detail": "Available for Agentic when valid samples are present."
+  },
+  "precision": {
+    "label": "Precision",
+    "choices": [
+      "FP4",
+      "FP8",
+      "BF16"
+    ],
+    "detail": "Availability varies with model, chip configuration and scenario."
+  },
+  "y": {
+    "label": "Y-axis metric",
+    "choices": [
+      "All-utility power throughput",
+      "Tokens per dollar of TCO",
+      "Revenue"
+    ],
+    "detail": "Select a metric to inspect its axis label and unit."
+  },
+  "x": {
+    "label": "X-axis metric",
+    "choices": [
+      "Per-user interactivity",
+      "Time to first token"
+    ],
+    "detail": "Time to first token may become available after selection of a data slice."
+  },
+  "scale": {
+    "label": "X-axis scale",
+    "choices": [
+      "Automatic",
+      "Linear",
+      "Logarithmic"
+    ],
+    "detail": "Scale changes display only. Units stay the same."
+  },
+  "chip": {
+    "label": "Chip configuration",
+    "choices": [
+      "Local chips",
+      "Overseas chips"
+    ],
+    "detail": "Identify specific comparable chip configurations and operating conditions."
+  },
+  "date": {
+    "label": "Comparison date",
+    "choices": [
+      "Start date",
+      "End date"
+    ],
+    "detail": "State the window explicitly for comparisons across dates."
+  },
+  "quick": {
+    "label": "Quick filters",
+    "choices": [
+      "Vendor",
+      "Serving framework",
+      "Deployment mode",
+      "Speculative decoding",
+      "Power measurement"
+    ],
+    "detail": "Choices depend on the scenario and available data."
+  },
+  "price": {
+    "label": "Revenue price source",
+    "choices": [
+      "Standard price book",
+      "Live quote index"
+    ],
+    "detail": "Appears only for revenue metrics. Power and TCO denominators use separate definitions."
+  }
+}

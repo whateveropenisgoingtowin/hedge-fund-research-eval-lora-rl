@@ -41,6 +41,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   margin: auto;
   padding: clamp(2rem, 7vw, 5rem) 1.5rem 5rem;
 }
+.dataset-layout {
+  display: block;
+  max-width: 960px;
+}
 .contents { align-self: start; font-size: 0.89rem; line-height: 1.5; }
 .contents p { color: var(--muted); font-weight: 700; margin: 0 0 0.6rem; }
 .contents ol { border-left: 1px solid var(--line); list-style: none; margin: 0; padding: 0 0 0 0.75rem; }
@@ -61,6 +65,20 @@ th { background: var(--panel); }
 code { overflow-wrap: anywhere; font-size: 0.9em; }
 pre { background: var(--panel); border: 1px solid var(--line); padding: 0.8rem; overflow: auto; }
 blockquote { border-left: 3px solid var(--accent); margin: 1.1rem 0; padding-left: 1rem; color: var(--muted); }
+.report-visual { margin: 1.5rem 0 1.7rem; }
+.report-visual img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.55rem; }
+.platform-example img { width: auto; max-width: 100%; }
+.report-visual figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+.pipeline-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; list-style: none; padding: 0; margin: 0; }
+.pipeline-stages li { position: relative; margin: 0; padding: 0.85rem; background: var(--panel); border-radius: 0.55rem; border-top: 3px solid var(--accent); }
+.pipeline-stages li:not(:last-child)::after { content: "→"; color: var(--accent); position: absolute; top: 50%; left: calc(100% + 0.13rem); transform: translateY(-50%); line-height: 1; }
+.pipeline-stages strong, .pipeline-stages span { display: block; }
+.pipeline-stages strong { line-height: 1.25; margin-bottom: 0.4rem; }
+.pipeline-stages span { color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
+@media (max-width: 650px) {
+  .pipeline-stages { grid-template-columns: 1fr; }
+  .pipeline-stages li:not(:last-child)::after { content: "↓"; top: calc(100% + 0.1rem); left: 50%; transform: translateX(-50%); }
+}
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; gap: 1.75rem; padding-inline: 1rem; }
   .top-inner { padding-inline: 1rem; }

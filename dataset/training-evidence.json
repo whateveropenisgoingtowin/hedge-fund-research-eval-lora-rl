@@ -1,0 +1,70 @@
+{
+  "experiment_date": "2026-12-10",
+  "completed_updates": 8,
+  "cases": {
+    "DB22": {
+      "steps": [
+        5
+      ],
+      "groups": 1,
+      "trajectories": 2,
+      "exact_inputs": true,
+      "byte_identical_training_exhibits": 2,
+      "original_training_exhibit_count": 2
+    },
+    "DB23": {
+      "steps": [
+        1,
+        5
+      ],
+      "groups": 2,
+      "trajectories": 8,
+      "exact_inputs": false,
+      "byte_identical_training_exhibits": 0,
+      "original_training_exhibit_count": 7
+    },
+    "DB50": {
+      "steps": [
+        2,
+        6
+      ],
+      "groups": 2,
+      "trajectories": 8,
+      "exact_inputs": false,
+      "byte_identical_training_exhibits": 0,
+      "original_training_exhibit_count": 5
+    },
+    "DB27": {
+      "steps": [
+        4,
+        8
+      ],
+      "groups": 2,
+      "trajectories": 7,
+      "exact_inputs": true,
+      "byte_identical_training_exhibits": 9,
+      "original_training_exhibit_count": 9
+    },
+    "DB74": {
+      "steps": [
+        4,
+        8
+      ],
+      "groups": 2,
+      "trajectories": 5,
+      "exact_inputs": false,
+      "byte_identical_training_exhibits": 0,
+      "original_training_exhibit_count": 4
+    },
+    "DB70": {
+      "steps": [
+        5
+      ],
+      "groups": 1,
+      "trajectories": 3,
+      "exact_inputs": false,
+      "byte_identical_training_exhibits": 0,
+      "original_training_exhibit_count": 5
+    }
+  }
+}

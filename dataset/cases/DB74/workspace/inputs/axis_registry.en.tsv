@@ -1,0 +1,8 @@
+selection	metric_label	unit	family
+Total throughput	Total Token Throughput per All-Utility MW	tok/s/MW	power
+Input throughput	Input Token Throughput per All-Utility MW	tok/s/MW	power
+Output throughput	Output Token Throughput per All-Utility MW	tok/s/MW	power
+Hyperscaler ownership	Total Tokens per USD of TCO	tok/$	tco
+Specialist compute-cloud ownership	Total Tokens per USD of TCO	tok/$	tco
+Three-year lease	Total Tokens per USD of TCO	tok/$	tco
+Revenue per chip hour	Token Revenue per Chip Hour	USD/chip-hour	revenue

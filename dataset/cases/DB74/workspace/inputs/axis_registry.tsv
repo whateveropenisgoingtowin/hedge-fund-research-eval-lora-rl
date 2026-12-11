@@ -1,0 +1,8 @@
+selection	metric_label	unit	family
+总吞吐	Total Token Throughput per All-Utility MW	tok/s/MW	power
+输入吞吐	Input Token Throughput per All-Utility MW	tok/s/MW	power
+输出吞吐	Output Token Throughput per All-Utility MW	tok/s/MW	power
+大云自持	Total Tokens per USD of TCO	tok/$	tco
+专业算力云自持	Total Tokens per USD of TCO	tok/$	tco
+三年租赁	Total Tokens per USD of TCO	tok/$	tco
+每芯片时收入	Token Revenue per Chip Hour	USD/chip-hour	revenue

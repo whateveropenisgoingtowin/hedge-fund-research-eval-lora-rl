@@ -1,0 +1,13 @@
+{
+  "model": {"label": "模型", "choices": ["砚石旗舰", "砚石轻量"], "detail": "轻量模型在当前静态快照里没有完整可比较的实测行。"},
+  "scenario": {"label": "场景", "choices": ["Agentic", "1K/1K", "1K/8K", "8K/1K"], "detail": "定长档分别表示输入和输出长度。"},
+  "percentile": {"label": "延迟分位", "choices": ["p75", "p90"], "detail": "仅在 Agentic 且有有效样本时开放。"},
+  "precision": {"label": "精度", "choices": ["FP4", "FP8", "BF16"], "detail": "可用组合随模型、芯片和场景变化。"},
+  "y": {"label": "Y 轴", "choices": ["全口径市电吞吐", "每美元 TCO", "收入"], "detail": "选中指标后查看轴标签和单位。"},
+  "x": {"label": "X 轴", "choices": ["单用户交互速度", "首 token 延迟"], "detail": "首 token 延迟在选定数据切片后才可能开放。"},
+  "scale": {"label": "X 轴刻度", "choices": ["自动", "线性", "对数"], "detail": "更改刻度不会改变单位。"},
+  "chip": {"label": "芯片方案", "choices": ["本地芯片", "海外芯片"], "detail": "需落到相同部署和运行条件下可比的具体芯片组合。"},
+  "date": {"label": "比较日期", "choices": ["起始日期", "结束日期"], "detail": "跨时点比较须明示窗口。"},
+  "quick": {"label": "快速筛选", "choices": ["供应商", "服务框架", "部署模式", "推测解码", "功率测量"], "detail": "筛选项可能受场景和有效数据限制。"},
+  "price": {"label": "收入价格源", "choices": ["标准价格簿", "实时询价指数"], "detail": "仅收入类 Y 轴激活时显示；与成本、功率分母无关。"}
+}

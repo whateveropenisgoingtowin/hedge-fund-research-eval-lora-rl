@@ -1,0 +1,9 @@
+# Audit four versions of an IPO disclosure
+
+The portfolio manager is preparing an IPO brief for Talvek Passage Systems and needs to distinguish actual changes in terms from figures that only became available later. The desk's automated tracker records claims to be checked. Reconcile it against the four filings: the 4 September 2031 S-1, the 19 September and 7 October S-1/A amendments, and the final 14 October 424B4. Write an audit the manager can cite. The issuer and exhibits are fictional.
+
+Audit each claim marked 数值改 (numeric change) or 留白→定稿 (placeholder to definite value) in 轨 B · 头条事实跨版本 (Track B · headline facts across versions). The claims cover capitalization and dilution, founder equity awards, lockups, financing history and offering terms. Check the risk-factor counts for additions, deletions and retentions, and check the counterparty index for purported new counterparties. State the versions and populations being compared, the values and changes you can recalculate, and the filing locations. If a claim cannot be verified, explain what evidence is missing.
+
+Provide a four-version table covering Mira Daven's performance-restricted share total and tranches, stock consideration for the Fenrill spectrum transaction, offer price, primary shares, overallotment ceiling, estimated net proceeds, and unvested RSUs. Give a value, explicit nondisclosure or comparability limitation in each cell, citing the source location. Identify when each approximate or definite value first appears. Reconcile the spectrum appendix across split units, the allocations and allocation percentages by underwriter, and the bridge from gross to estimated net proceeds with and without full option exercise.
+
+Use only the supplied materials. Submit one UTF-8 Markdown file named `版本核验_20311014.md` at the working-directory root, in English or Chinese. Cite the filing version and section, page or line number.

@@ -1,12 +1,17 @@
 # Hedge Fund Research Eval — LoRA RL
 
-Hedge Fund Research Eval — LoRA RL studies how to improve a tool-using investment research model with verifiable reinforcement learning. The technical report documents an eight-update LoRA RL run on DeepSeek V4.1 Flash 1017 and an 18-task paired comparison against the base model.
+**[Browse the six research tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html) · [打开中文阅题界面](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/index.html)**
 
-- [Read the bilingual publication](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/)
-- [Technical report in English](report.md)
-- [中文技术报告](report.zh-CN.md)
-- [Synthetic RL tasks, executable tools and graders](dataset/README.md)
+Can the judgment behind hedge fund research become part of a model? We turned real research workflows into tasks with evidence, deliverables, and rewards, then trained a LoRA adapter for **DeepSeek V4.1 Flash 1017** on Trajectory.
 
-The public examples are newly constructed synthetic research tasks. The original experiment is reported through aggregate results and short findings from selected evaluation cases.
+The six open task packages let you browse the brief and inspect the synthetic workbooks, filings, quotes, or tool evidence. Each task traces to a research assignment whose training version contributed to an optimizer update.
 
-The code is available under the [MIT License](LICENSE). The report and synthetic data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **[Technical report in English](report.md) · [中文技术报告](report.zh-CN.md)**
+- **[From research brief to a LoRA update](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [中文互动演示](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.zh-CN.html)**
+- [Dataset files and provenance](dataset/README.md)
+
+The run completed eight LoRA updates using 112 optimizer-consumed trajectories in 32 groups. On 18 paired held-out comparisons against the base model, the adapter won 9, tied 4, lost 4, and had 1 unresolved comparison. Three losses were severe. Each arm ran once per task, with two model reviewers comparing anonymized submissions.
+
+Thanks to [Trajectory](https://www.trajectory.ai/) for the managed infrastructure and trial credits that supported the experiment.
+
+Code is available under the [MIT License](LICENSE). The report and synthetic data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

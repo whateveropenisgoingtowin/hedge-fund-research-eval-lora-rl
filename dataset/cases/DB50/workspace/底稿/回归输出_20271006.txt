@@ -1,0 +1,134 @@
+区域横截面回归 / Cross-sectional valuation research
+Archive job: ratio batch 2027-10-06 / run tag RATIO_CLOSE, instrument geography, reference US
+Note exported with current-quotes job 2027-10-06; US quote screen shows 2027-10-05 close.
+Price receipts are stored per issuer. Display job date does not establish a common trade date.
+
+【样本1 / Sample 1】captive_fin=0, EV/EBIT>0, EV>0, six fields present:
+evebit, rev_cagr_3y, ebit_margin, roce, netcash_pct_mcap, ev
+n=50 trading_geography={'JP': 22, 'US': 17, 'EU': 9, 'CN': 1, 'KR': 1}
+Members: VX120, VX127, VX151, VX159, VX160, VX195, VX207, VX238, VX270, VX279, VX281, VX325, VX352, VX362, VX367, VX389, VX398, VX401, VX463, VX499, VX509, VX515, VX553, VX561, VX579, VX581, VX582, VX589, VX596, VX603, VX616, VX621, VX623, VX634, VX645, VX695, VX697, VX774, VX787, VX800, VX836, VX842, VX853, VX877, VX918, VX919, VX943, VX947, VX972, VX977
+
+【样本2 / Sample 2】Sample 1 with ROCE >= 8% (decimal .08, inclusive)
+n=44 trading_geography={'JP': 19, 'US': 14, 'EU': 9, 'CN': 1, 'KR': 1}
+Members: VX120, VX127, VX151, VX159, VX160, VX195, VX207, VX270, VX279, VX281, VX325, VX352, VX362, VX367, VX389, VX398, VX401, VX499, VX509, VX515, VX553, VX561, VX579, VX581, VX582, VX589, VX596, VX603, VX616, VX621, VX645, VX695, VX697, VX774, VX787, VX800, VX836, VX842, VX853, VX877, VX918, VX943, VX972, VX977
+Excluded from Sample 1: VX238, VX463, VX623, VX634, VX919, VX947
+
+1a / Sample 1, log(EV/EBIT) n=50 k=10 R2=0.1479 adjusted_R2=-0.0438
+term                      coefficient         HC1_se
+const                        3.074288       0.789272
+revenue_CAGR                -0.128433       0.761878
+EBIT_margin                 -0.540877       1.341203
+ROCE                        -1.374150       0.987916
+net_cash/mcap                0.057643       0.270110
+ln(EV_USD)                   0.024620       0.038421
+JP                          -0.188398       0.163635
+EU                          -0.254325       0.193028
+CN                          -0.441156       0.254586
+KR                          -0.822857       0.141418
+
+1b / Sample 1, sector dummies n=50 k=16 R2=0.2530 adjusted_R2=-0.0766
+term                      coefficient         HC1_se
+const                        3.009429       0.978692
+revenue_CAGR                 0.438409       0.840687
+EBIT_margin                 -0.449241       1.314487
+ROCE                        -1.291404       0.947531
+net_cash/mcap                0.167492       0.303839
+ln(EV_USD)                   0.033085       0.042278
+AUTO                        -0.233132       0.333424
+GAME                        -0.432449       0.234002
+LOGISTICS                   -0.182865       0.360429
+MEDTECH                     -0.088237       0.286923
+SEMICAP                     -0.112949       0.206403
+SERVICES                     0.037855       0.250452
+JP                          -0.233237       0.174346
+EU                          -0.325703       0.239233
+CN                          -0.648581       0.349187
+KR                          -0.770347       0.361052
+
+2a / Sample 2, log(EV/EBIT) n=44 k=10 R2=0.2542 adjusted_R2=0.0568
+term                      coefficient         HC1_se
+const                        3.099979       0.684583
+revenue_CAGR                -0.859412       0.602090
+EBIT_margin                 -2.171286       1.039960
+ROCE                         1.505936       0.944230
+net_cash/mcap                0.016653       0.196853
+ln(EV_USD)                   0.003560       0.035877
+JP                          -0.001027       0.157424
+EU                          -0.036842       0.156660
+CN                          -0.144383       0.192971
+KR                          -0.672919       0.136162
+
+2b / Sample 2, sector dummies n=44 k=16 R2=0.2844 adjusted_R2=-0.0989
+term                      coefficient         HC1_se
+const                        3.004312       0.901798
+revenue_CAGR                -0.597053       0.676509
+EBIT_margin                 -2.206643       1.188953
+ROCE                         1.386581       1.061847
+net_cash/mcap                0.040569       0.230986
+ln(EV_USD)                   0.011206       0.043053
+AUTO                        -0.151089       0.312318
+GAME                        -0.110776       0.244664
+LOGISTICS                   -0.067447       0.360059
+MEDTECH                      0.059132       0.269465
+SEMICAP                      0.063004       0.197937
+SERVICES                     0.039226       0.238326
+JP                          -0.064417       0.183099
+EU                          -0.094231       0.200977
+CN                          -0.311174       0.273964
+KR                          -0.651014       0.382045
+
+3 / Sample 2, Japan and US only n=33 k=7 R2=0.1724 adjusted_R2=-0.0186
+term                      coefficient         HC1_se
+const                        3.480707       0.825075
+revenue_CAGR                -0.261919       0.586985
+EBIT_margin                 -2.468415       1.026393
+ROCE                         1.050926       0.961503
+net_cash/mcap               -0.043997       0.225582
+ln(EV_USD)                  -0.008341       0.042863
+JP                          -0.018733       0.152136
+
+4 / Sample 2, log(EV/EBITDA) n=44 k=10 R2=0.1691 adjusted_R2=-0.0508
+term                      coefficient         HC1_se
+const                        2.585140       0.681174
+revenue_CAGR                -0.758209       0.546975
+EBIT_margin                 -0.563295       0.945334
+ROCE                         1.410098       0.891935
+net_cash/mcap                0.036904       0.194760
+ln(EV_USD)                   0.003081       0.035570
+JP                          -0.046046       0.151465
+EU                          -0.074905       0.161930
+CN                          -0.258713       0.184604
+KR                          -0.546638       0.134636
+
+5 / Sample 2, log(P/E) n=44 k=10 R2=0.3982 adjusted_R2=0.2389
+term                      coefficient         HC1_se
+const                        3.232126       0.832174
+revenue_CAGR                -0.977591       0.755795
+EBIT_margin                 -2.035285       1.242070
+ROCE                         1.167814       1.089586
+net_cash/mcap                0.858798       0.238344
+ln(EV_USD)                   0.013408       0.040600
+JP                           0.017382       0.187728
+EU                           0.040819       0.195372
+CN                           0.039562       0.241966
+KR                          -0.771534       0.159900
+
+行业描述 / Sample 2, same frozen fit rows (legacy geography)
+sector                 JP n     JP EV/EBIT     non-JP n    non-JP EV/EBIT
+AUTO                      0               —          4          21.0932
+CONSUMER                  2         18.0038          5          25.6374
+GAME                      6         15.6539          5          18.6743
+LOGISTICS                 1         17.4011          4          20.5752
+MEDTECH                   3         22.0051          1          15.6882
+SEMICAP                   4         22.5220          5          16.7285
+SERVICES                  3         20.8715          1          23.2633
+
+【附表 / circulated appendix】样本2 / Sample 2 — descriptive medians
+source stamp: pre-check descriptive workbook / DESC-COMP-75
+bloc    n      EV/EBIT    EV/EBITDA        P/E       ROCE   EBITm   RevCAGR  NetCash/Mcap
+JP     20     18.5687     14.9456     23.3489      0.1579      0.2044      0.0739      0.0094
+US     14     21.8998     16.9774     26.1180      0.2430      0.1548      0.0761      0.0098
+EU      9     17.8437     14.3017     28.0598      0.2078      0.1541      0.0618     -0.0388
+CN      1     14.8340     12.2554     28.5746      0.2788      0.2825      0.1828      0.2047
+KR      1     11.6950      9.8708     11.7430      0.1933      0.1583     -0.0072     -0.2560
+Total   45
