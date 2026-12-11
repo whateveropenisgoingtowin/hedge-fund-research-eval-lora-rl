@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Can hedge fund expertise become a model asset? | Hedge Fund Research Eval — LoRA RL</title>
+  <title>LoRA RL for Hedge Fund Research | Hedge Fund Research Eval — LoRA RL</title>
   <meta name="description" content="Follow a real investment research brief into LoRA RL training on Trajectory. Explore six training-linked tasks and their exhibits.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Can hedge fund expertise become a model asset?">
+  <meta property="og:title" content="LoRA RL for Hedge Fund Research">
   <meta property="og:description" content="Follow a real investment research brief into LoRA RL training on Trajectory. Explore six training-linked tasks and their exhibits.">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="assets/research-report.css">
@@ -29,8 +29,8 @@
       <div class="page-width hero-inner">
         <div class="hero-copy">
           <p class="issue">Technical report<span></span><time datetime="2026-12-11">December 11, 2026</time></p>
-          <h1>Can hedge fund expertise become a model asset?</h1>
-          <p>We turned real investment research briefs into scored tasks and used Trajectory to train a LoRA adapter for DeepSeek V4.1 Flash 1017. The goal is to give an investment team a model it can improve using its own research standards.</p>
+          <h1>LoRA RL for Hedge Fund Research</h1>
+          <p>We used LoRA reinforcement learning to fine-tune DeepSeek V4.1 Flash 1017 on tasks adapted from hedge fund research assignments. We then compared the checkpoint with the base model on 18 tasks held out of training.</p>
 
           <div class="hero-links"><a class="primary-link" href="dataset/en.html">Browse the six research tasks<span aria-hidden="true">↗</span></a><a class="secondary-link" href="demo.html">Walkthrough<span aria-hidden="true">→</span></a></div>
         </div>
@@ -43,11 +43,11 @@
       </div>
     </div>
     <div class="page-width report-layout">
-      <nav class="contents" aria-label="Contents"><p>Contents</p><ol><li><a href="#section-1">From a missed company to a weight update</a></li><li><a href="#section-2">After training, we tested on held-out tasks</a></li><li><a href="#section-3">Why this is possible now</a></li><li><a href="#section-4">Explore the public tasks</a></li><li><a href="#section-5">Technical record</a></li><li><a href="#section-6">Acknowledgment</a></li></ol></nav>
+      <nav class="contents" aria-label="Contents"><p>Contents</p><ol><li><a href="#section-1">From a Research Brief to a Training Reward</a></li><li><a href="#section-2">Evaluation on 18 Held-Out Tasks</a></li><li><a href="#section-3">Training Infrastructure</a></li><li><a href="#section-4">Public Task Materials</a></li><li><a href="#section-5">Technical record</a></li><li><a href="#section-6">Acknowledgment</a></li></ol></nav>
       <article class="report-article" id="article">
-        <div class="article-lead"><p>An analyst needs to know which figures belong in revenue, which assumptions are still unverified, and when a new source should change a conclusion. The public dataset includes six tasks whose training versions contributed to weight updates. The briefs and exhibits have been de-identified for release.</p>
+        <div class="article-lead"><p>The rewards checked work an analyst would review, including which figures belonged in revenue, which assumptions remained unverified, and which evidence supported a conclusion. The public dataset includes six tasks whose training versions contributed to weight updates. The briefs and exhibits have been de-identified for release.</p>
 </div>
-        <h2 id="section-1">From a missed company to a weight update</h2>
+        <h2 id="section-1">From a Research Brief to a Training Reward</h2>
 <figure class="evidence workflow" id="workflow">
   <ol class="workflow-steps"><li><strong>Research brief</strong><p>A broad supply-chain category hid an eligible supplier.</p></li><li><strong>Scored task</strong><p>Submit a shortlist, revisit it on follow-up and cite the evidence.</p></li><li><strong>Run on Trajectory</strong><p>Verify the files and write the reward back to their trajectory.</p></li><li><strong>Optimizer update</strong><p>The shortlist task contributed one group and two trajectories at step five.</p></li></ol>
   <div class="run-summary"><p>Across the training run</p><dl class="run-metrics"><div><dt>Rollout attempts</dt><dd>196</dd></div><div><dt>Trajectories used</dt><dd>112</dd></div><div><dt>Groups used</dt><dd>32</dd></div><div><dt>LoRA updates</dt><dd>8</dd></div></dl></div>
@@ -57,7 +57,7 @@
 <p><strong>The RL task.</strong> For the historical training case, we used fictional companies and source records to recreate that review problem. The model had to deliver a first shortlist and then revisit it on follow-up. The reward checked which entities belonged in the list, what evidence supported them, and whether the revision preserved valid calls. In the public version, a second-stage listing notice makes the evidence change easy to see. You can compare two submitted answers that use the same calculations and receive different rewards because they make different listing decisions.</p>
 <p><strong>The training.</strong> We registered the historical tasks on Trajectory, checked the submitted work, and wrote the reward back to the trajectory that produced it. The shortlist case contributed <strong>one optimizer group and two trajectories at update five</strong>. Across the run, <strong>112 trajectories in 32 groups</strong> contributed to <strong>eight LoRA updates</strong>. The released page shows the public task’s authored local replays alongside the historical optimizer counts. <a href="demo.html#training">Open the walkthrough and training evidence</a></p>
 <p>We followed the same approach on a real assignment to merge and audit six infrastructure payback workbooks. The original merge preserved formulas but carried over a double-counted financing cost. In training, we used synthetic workbooks and checked formula preservation and financial reconciliation independently. Two groups from that task entered the optimizer. The first case tests how to build a defensible shortlist. The second tests whether the numbers describe the right economics.</p>
-<h2 id="section-2">After training, we tested on held-out tasks</h2>
+<h2 id="section-2">Evaluation on 18 Held-Out Tasks</h2>
 <p>The shortlist and workbook audits above show what went into training. To see whether those research judgments would carry over to other assignments, we compared the step-eight checkpoint with the base model on <strong>18 tasks held out of this training run</strong>. The set included 12 internal research tasks and six external spreadsheet tasks. Both versions used the same source files and tools and ran each task once. Two independent model reviewers then compared the submissions blind.</p>
 <figure class="evidence" id="evaluation">
   <div class="paired-chart">
@@ -72,12 +72,11 @@
   <figcaption><span>Figure 2</span> Both models ran each of the 18 held-out tasks once. A deliverable counted as ready to use only when both reviewers accepted it.</figcaption>
 </figure>
 <p>On one held-out task, both models calculated <strong>$668,800 in revenue exposure</strong>. The base model mixed assumed cost savings into its final revenue estimate. The tuned model kept the two separate and marked the savings as unverified. Both reviewers rated the tuned deliverable usable.</p>
-<p>On another held-out task, the tuned model turned a <strong>$30,000 first-year benefit into a reported $70,000 loss</strong>. Across the blind evaluation, the tuned version won 9, tied 4, lost 4 and had 1 unresolved comparison. Three losses were severe. The next test is whether the observed improvements recur on new assignments.</p>
-<h2 id="section-3">Why this is possible now</h2>
-<p>Trajectory’s stated vision is for the people who know the work to define what good looks like and use that standard to improve their own models. Fireworks AI and Mind Lab are opening other paths for teams to run post-training and reinforcement learning. For us, that makes it practical to test whether a research standard can carry over from a reviewer’s comments into a model’s weights. <a href="https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform">Trajectory’s launch</a> · <a href="https://fireworks.ai/blog/training-api-general-availability">Fireworks Training API</a> · <a href="https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence">Mind Lab MinT</a></p>
-<h2 id="section-4">Explore the public tasks</h2>
+<p>On another held-out task, the tuned model turned a <strong>$30,000 first-year benefit into a reported $70,000 loss</strong>. Across the blind evaluation, the tuned version won 9, tied 4, lost 4 and had 1 unresolved comparison. Three losses were severe.</p>
+<h2 id="section-3">Training Infrastructure</h2>
+<p>Trajectory hosted the rollouts and the LoRA training. We defined the tasks, checked the deliverables, and wrote the rewards back to the corresponding trajectories. This follows Trajectory’s stated approach of letting practitioners define the standards used to improve a model. Fireworks AI and Mind Lab also publish post-training tools. <a href="https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform">Trajectory’s launch</a> · <a href="https://fireworks.ai/blog/training-api-general-availability">Fireworks Training API</a> · <a href="https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence">Mind Lab MinT</a></p>
+<h2 id="section-4">Public Task Materials</h2>
 <p>The dataset starts with the full eight-sector, 24-name shortlist and its two original synthetic input files. It also includes a six-workbook cash-payback audit, a 69-issuer regional valuation audit, a screen-coverage investigation, an expert-interview revision, and a disclosure-version audit. Open a brief to see what the analyst has to deliver, then work from the attached exhibits. The guided walkthrough uses a smaller example to show staged submission and scoring. <a href="dataset/en.html">Browse the tasks</a> · <a href="https://github.com/whateveropenisgoingtowin/hedge-fund-research-eval-lora-rl/blob/main/dataset/workflow/README.md">Run the walkthrough locally</a></p>
-<p>We believe domain teams will increasingly keep improving models around the work they do every day. We’ll keep developing LoRA RL for financial research, test on new source packets and repeat the comparisons. The outcome we care about is whether analysts spend less time fixing conclusions, chasing source figures and rebuilding workbooks.</p>
 <h2 id="section-5">Technical record</h2>
 <h3>Research tasks and training data</h3>
 <p>The model reads fixed source packets, runs tools, edits workbooks and submits the actual files. Tasks cover reconciling measures across periods, tracing formulas, and linking claims to supporting evidence. A subset adds a follow-up that asks the model to revise the initial work while preserving the parts that remain correct.</p>
@@ -222,7 +221,7 @@
 </figure>
 <p>The public workflow reconstructs the mechanism of a task whose trajectories contributed an optimizer update. It uses newly authored synthetic inputs and includes the sealed draft, staged evidence, executable scoring and authored tool replays. Reproducing the historical results would require the frozen historical inputs, scoring materials, archived outputs and managed model configuration. <a href="dataset/en.html">Public RL dataset</a></p>
 <h2 id="section-6">Acknowledgment</h2>
-<p>Thank you to the Trajectory team for the managed infrastructure and trial credits that supported this experiment. Feedback from the Mind Lab and Fireworks AI teams on reward design and evaluation for tool-using research models is welcome. <a href="https://www.trajectory.ai/">Trajectory</a> · <a href="https://www.mindlab.im/">Mind Lab</a> · <a href="https://fireworks.ai/">Fireworks AI</a></p>
+<p>Thank you to the Trajectory team for the managed infrastructure and trial credits that supported this experiment. <a href="https://www.trajectory.ai/">Trajectory</a></p>
 
       </article>
     </div>

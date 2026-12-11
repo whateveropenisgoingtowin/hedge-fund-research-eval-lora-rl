@@ -1,16 +1,26 @@
-# Hedge Fund Research Eval — LoRA RL
+![Hedge Fund Research Eval — LoRA RL for investment research. Research brief, scored task, LoRA update.](assets/figures/readme-cover.png)
 
-**[Browse the six research tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html) · [打开中文阅题界面](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/index.html)**
+**[Browse the six research tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html) · [中文阅题](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/index.html)**
 
-Can the judgment behind hedge fund research become part of a model? We turned real research workflows into tasks with evidence, deliverables, and rewards, then trained a LoRA adapter for **DeepSeek V4.1 Flash 1017** on Trajectory.
+[English technical report](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/) · [中文技术报告](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/zh.html) · [Interactive walkthrough](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [中文演示](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.zh-CN.html)
 
-The six open task packages let you browse the brief and inspect the synthetic workbooks, filings, quotes, or tool evidence. Each task traces to a research assignment whose training version contributed to an optimizer update.
+## Training design
 
-- **[Technical report in English](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/) · [中文技术报告](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/zh.html)**
-- **[From research brief to a LoRA update](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [中文互动演示](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.zh-CN.html)**
-- [Dataset files and provenance](dataset/README.md)
+We used LoRA reinforcement learning to fine-tune **DeepSeek V4.1 Flash 1017** on tasks adapted from hedge fund research assignments. The experiment tested whether rewards based on calculations, evidence, and analyst review could improve deliverables on other assignments. The run completed **8 updates**, using **112 trajectories in 32 optimizer groups**.
 
-The run completed eight LoRA updates using 112 optimizer-consumed trajectories in 32 groups. On 18 paired held-out comparisons against the base model, the adapter won 9, tied 4, lost 4, and had 1 unresolved comparison. Three losses were severe. Each arm ran once per task, with two model reviewers comparing anonymized submissions.
+One assignment asked the model to merge six infrastructure payback workbooks and independently check the financing costs. The reward separately checked live formulas and whether the audit caught double-counted financing costs. Another assignment asked the model to rebuild a supply-chain shortlist, then revise it after a follow-up without losing evidence-backed entries. The walkthrough traces the first submission, follow-up, and reward for that second workflow. [See the training evidence](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html#training)
+
+## Held-out evaluation
+
+On 18 tasks held out of this training run, the adapter recorded **9 wins, 4 ties, 4 losses, and 1 unresolved comparison** against the base model. Three losses were severe. Each model ran each task once, and two model reviewers compared anonymized deliverables. The pairwise result and the number of deliverables ready to use measure different outcomes.
+
+![Paired evaluation on 18 tasks. Nine wins, four ties, four losses, one unresolved. Three losses were severe. Internally usable deliverables were 7 of 12 for base and 8 of 12 for the adapter. Both scored 0 of 6 on external tasks.](assets/figures/eval.en.png)
+
+## Public task materials
+
+The dataset includes six bilingual briefs and de-identified exhibits, from cash-payback models and EV/EBIT comparisons to supply-chain screening, expert interviews, and IPO disclosure checks. The training version of each task contributed to an optimizer update. The task viewer includes the briefs and exhibits. The data index links to the underlying files and per-task optimizer records. [Open the dataset index](dataset/README.md)
+
+这六道公开题来自实际入训任务，涵盖现金回收模型、跨市场估值、标的筛选、专家访谈和招股书核验。阅题界面可直接查看中英文题面和脱敏后的附件。
 
 Thanks to [Trajectory](https://www.trajectory.ai/) for the managed infrastructure and trial credits that supported the experiment.
 

@@ -1,14 +1,14 @@
-# 能把对冲基金的投研经验变成模型资产吗？
+# 对冲基金投研的 LoRA 强化学习
 
 *Hedge Fund Research Eval — LoRA RL · 2026年12月11日*
 
 [English](./report.md)
 
-我们把真实投研委托改成可评分的任务，在 Trajectory 上对 DeepSeek V4.1 Flash 1017 做 LoRA 强化学习，让投研团队可以用自己的工作标准持续改进模型。
+我们把对冲基金的日常投研委托改成可评分的任务，对 DeepSeek V4.1 Flash 1017 做 LoRA 强化学习，再用 18 道未参与本轮训练的题比较训后模型与基座。
 
-分析师拿到一份材料，要判断哪些数字属于收入、哪些假设还没验证，以及哪条新证据足以改变结论。公开题库选了六道实际贡献过权重更新的任务，题面和附件已为发布做过脱敏处理。 [看任务如何进入训练](demo.zh-CN.html) · [浏览六道题](dataset/index.html)
+奖励按投研复核中要检查的事项设计，包括收入口径、待验证假设和支撑结论的证据。公开题库选了六道实际贡献过权重更新的任务，题面和附件已为发布做过脱敏处理。 [看任务如何进入训练](demo.zh-CN.html) · [浏览六道题](dataset/index.html)
 
-## 一次漏列，怎样变成一次权重更新
+## 从投研委托到训练奖励
 
 <figure data-report-figure="workflow" class="report-visual pipeline" aria-label="从投研委托到实际 LoRA 更新的四个环节">
   <ol class="pipeline-stages">
@@ -28,7 +28,7 @@
 
 另一项真实委托要求合并并独立复核六份基础设施现金回本模型。原交件保留了公式，却把源表里的融资成本重复计了一次。训练版用合成工作簿分别检查公式有没有保留、经济口径有没有算对。该题在 Trajectory 有两组进入优化器。前一个案例训练怎么建对候选池，后一个训练怎么核准影响投资判断的数字。
 
-## 训后换一批题，检验投研判断能否迁移
+## 18 道留出题的配对评测
 
 前面的候选清单和工作簿审计展示了投研任务怎么进入训练。完成第 8 步后，我们拿**本轮未参与训练的 18 道留出题**比较基座和训后版，检验这些判断能不能用在别的任务上。题目包括 12 道内部投研任务和 6 道外部表格题。两版拿到相同的资料和工具，每题各做一次，再由两名独立的模型评审盲评交件。
 
@@ -39,17 +39,15 @@
 
 在这批留出题的一道收入影响题里，两版都算出 **66.88 万美元的收入敞口**。基座在最后写收入影响时，把假设的成本节省也混了进去。训后版将两者分开，并明确成本节省仍待验证。两名评审都判训后版的交件可直接使用。
 
-在另一道留出题里，训后版把一项原本首年净收益 **3 万美元**的方案写成了**亏损 7 万美元**。整套盲评的结果是 9 胜、4 平、4 负、1 道未决，4 负中有 3 处严重退化。下一轮还要检验观察到的进步能不能在新任务上重现。
+在另一道留出题里，训后版把一项原本首年净收益 **3 万美元**的方案写成了**亏损 7 万美元**。整套盲评的结果是 9 胜、4 平、4 负、1 道未决，4 负中有 3 处严重退化。
 
-## 为什么现在能做
+## 训练平台
 
-Trajectory 在平台发布时提出，让最了解工作的人定义什么算好，并用这些标准持续改进自己的模型。Fireworks AI 和 Mind Lab 也在推出各自的后训练和强化学习工具。对投研团队来说，现在可以实际验证，每天审表、读简报时给出的判断能不能成为下一次训练的反馈。 [Trajectory 平台发布](https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform) · [Fireworks Training API](https://fireworks.ai/blog/training-api-general-availability) · [Mind Lab MinT](https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence)
+Trajectory 托管模型作答和 LoRA 更新。我们定义任务、核对交件，并把奖励写回对应的轨迹。这沿用了 Trajectory 提出的做法，由熟悉工作的人定义评判标准。Fireworks AI 和 Mind Lab 也提供后训练工具。 [Trajectory 平台发布](https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform) · [Fireworks Training API](https://fireworks.ai/blog/training-api-general-availability) · [Mind Lab MinT](https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence)
 
-## 跑一遍公开材料
+## 公开任务与材料
 
 从数据集可以打开八板块、24 家可投公司的完整任务和它实际入训时的两份合成底稿。另可查看六份现金回本工作簿的审计、69 家公司区域估值的复算、筛选漏列对账、专家访谈改稿和招股书跨版本核验。每题都列明委托、证据与交件要求。互动演示用规模较小的例子讲清交件和追问的顺序，并可在本地回跑评分。 [浏览六道题](dataset/index.html) · [打开互动演示](demo.zh-CN.html)
-
-我们相信，专业团队会越来越多地用自己的工作标准来训练模型。接下来会继续做金融投研的 LoRA RL，用不同公司和新材料重复检验，并持续公开具体成果。我们最终想看到的是分析师少改几个错误结论、少追几处来源、少重做几张底表。
 
 ## 技术记录
 
@@ -141,4 +139,4 @@ Trajectory 在平台发布时提出，让最了解工作的人定义什么算好
 
 ## 致谢
 
-感谢Trajectory团队提供托管基础设施和支持本实验的试用额度。欢迎Mind Lab与Fireworks AI团队对工具型投研模型的奖励设计和评测提出反馈。[Trajectory](https://www.trajectory.ai/) · [Mind Lab](https://www.mindlab.im/) · [Fireworks AI](https://fireworks.ai/)
+感谢 Trajectory 团队提供托管基础设施，以及支持本实验的试用额度。 [Trajectory](https://www.trajectory.ai/)

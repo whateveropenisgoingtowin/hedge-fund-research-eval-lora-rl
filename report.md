@@ -1,14 +1,14 @@
-# Can hedge fund expertise become a model asset?
+# LoRA RL for Hedge Fund Research
 
 *Hedge Fund Research Eval — LoRA RL · December 11, 2026*
 
 [Read in Chinese](report.zh-CN.md)
 
-We turned real investment research briefs into scored tasks and used Trajectory to train a LoRA adapter for DeepSeek V4.1 Flash 1017. The goal is to give an investment team a model it can improve using its own research standards.
+We used LoRA reinforcement learning to fine-tune DeepSeek V4.1 Flash 1017 on tasks adapted from hedge fund research assignments. We then compared the checkpoint with the base model on 18 tasks held out of training.
 
-An analyst needs to know which figures belong in revenue, which assumptions are still unverified, and when a new source should change a conclusion. The public dataset includes six tasks whose training versions contributed to weight updates. The briefs and exhibits have been de-identified for release. [Follow a task from brief to training](demo.html) · [Browse the six tasks](dataset/en.html)
+The rewards checked work an analyst would review, including which figures belonged in revenue, which assumptions remained unverified, and which evidence supported a conclusion. The public dataset includes six tasks whose training versions contributed to weight updates. The briefs and exhibits have been de-identified for release. [Follow a task from brief to training](demo.html) · [Browse the six tasks](dataset/en.html)
 
-## From a missed company to a weight update
+## From a Research Brief to a Training Reward
 
 <figure data-report-figure="workflow" class="report-visual pipeline" aria-label="Four stages from a research brief to a LoRA update">
   <ol class="pipeline-stages">
@@ -28,7 +28,7 @@ An analyst needs to know which figures belong in revenue, which assumptions are 
 
 We followed the same approach on a real assignment to merge and audit six infrastructure payback workbooks. The original merge preserved formulas but carried over a double-counted financing cost. In training, we used synthetic workbooks and checked formula preservation and financial reconciliation independently. Two groups from that task entered the optimizer. The first case tests how to build a defensible shortlist. The second tests whether the numbers describe the right economics.
 
-## After training, we tested on held-out tasks
+## Evaluation on 18 Held-Out Tasks
 
 The shortlist and workbook audits above show what went into training. To see whether those research judgments would carry over to other assignments, we compared the step-eight checkpoint with the base model on **18 tasks held out of this training run**. The set included 12 internal research tasks and six external spreadsheet tasks. Both versions used the same source files and tools and ran each task once. Two independent model reviewers then compared the submissions blind.
 
@@ -39,17 +39,15 @@ The shortlist and workbook audits above show what went into training. To see whe
 
 On one held-out task, both models calculated **$668,800 in revenue exposure**. The base model mixed assumed cost savings into its final revenue estimate. The tuned model kept the two separate and marked the savings as unverified. Both reviewers rated the tuned deliverable usable.
 
-On another held-out task, the tuned model turned a **$30,000 first-year benefit into a reported $70,000 loss**. Across the blind evaluation, the tuned version won 9, tied 4, lost 4 and had 1 unresolved comparison. Three losses were severe. The next test is whether the observed improvements recur on new assignments.
+On another held-out task, the tuned model turned a **$30,000 first-year benefit into a reported $70,000 loss**. Across the blind evaluation, the tuned version won 9, tied 4, lost 4 and had 1 unresolved comparison. Three losses were severe.
 
-## Why this is possible now
+## Training Infrastructure
 
-Trajectory’s stated vision is for the people who know the work to define what good looks like and use that standard to improve their own models. Fireworks AI and Mind Lab are opening other paths for teams to run post-training and reinforcement learning. For us, that makes it practical to test whether a research standard can carry over from a reviewer’s comments into a model’s weights. [Trajectory’s launch](https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform) · [Fireworks Training API](https://fireworks.ai/blog/training-api-general-availability) · [Mind Lab MinT](https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence)
+Trajectory hosted the rollouts and the LoRA training. We defined the tasks, checked the deliverables, and wrote the rewards back to the corresponding trajectories. This follows Trajectory’s stated approach of letting practitioners define the standards used to improve a model. Fireworks AI and Mind Lab also publish post-training tools. [Trajectory’s launch](https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform) · [Fireworks Training API](https://fireworks.ai/blog/training-api-general-availability) · [Mind Lab MinT](https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence)
 
-## Explore the public tasks
+## Public Task Materials
 
 The dataset starts with the full eight-sector, 24-name shortlist and its two original synthetic input files. It also includes a six-workbook cash-payback audit, a 69-issuer regional valuation audit, a screen-coverage investigation, an expert-interview revision, and a disclosure-version audit. Open a brief to see what the analyst has to deliver, then work from the attached exhibits. The guided walkthrough uses a smaller example to show staged submission and scoring. [Browse the tasks](dataset/en.html) · [Run the walkthrough locally](dataset/workflow/README.md)
-
-We believe domain teams will increasingly keep improving models around the work they do every day. We’ll keep developing LoRA RL for financial research, test on new source packets and repeat the comparisons. The outcome we care about is whether analysts spend less time fixing conclusions, chasing source figures and rebuilding workbooks.
 
 ## Technical record
 
@@ -135,4 +133,4 @@ The public workflow reconstructs the mechanism of a task whose trajectories cont
 
 ## Acknowledgment
 
-Thank you to the Trajectory team for the managed infrastructure and trial credits that supported this experiment. Feedback from the Mind Lab and Fireworks AI teams on reward design and evaluation for tool-using research models is welcome. [Trajectory](https://www.trajectory.ai/) · [Mind Lab](https://www.mindlab.im/) · [Fireworks AI](https://fireworks.ai/)
+Thank you to the Trajectory team for the managed infrastructure and trial credits that supported this experiment. [Trajectory](https://www.trajectory.ai/)
