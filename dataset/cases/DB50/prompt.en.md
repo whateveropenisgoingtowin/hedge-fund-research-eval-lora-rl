@@ -1,10 +1,18 @@
-# Rebuild the regional EV/EBIT comparison
+# Compare regional EV/EBIT multiples
 
-You are a cross-market equity analyst at an investment fund. For the investment review, the portfolio manager wants to quantify Japan’s EV/EBIT discount or premium to the US and Europe. The desk has an archived panel of 69 issuers. Some trade outside their principal operating market, and quotes in the archive come from different times. Rebuild the regional comparison for the 6 October 2027 archive and document your choice of evidence.
+The portfolio manager wants to know how Japan's EV/EBIT (enterprise value divided by earnings before interest and taxes) compares with the US and Europe. Use the 6 October 2027 archive of 69 issuers to prepare a table of regional median multiples and a short methodology note for the investment review.
 
-Use the formal regression sample (Sample 2), group issuers by principal operations and keep each issuer's frozen valuation basis. Recalculate the issuer counts and medians for Japan, the US, Europe, China and Korea. Use the register, regression records, frozen quotations and company exhibits to check operating geography, sample membership and pricing. Explain conflicts in the archive, which evidence you followed and how those choices affect the comparison. Base all calculations and judgments on the supplied exhibits.
+## Define the comparison and recalculate the medians
+
+Use the formal regression sample (Sample 2) to determine which issuers to include. Group them by where they principally operate and recalculate the issuer count and median EV/EBIT for Japan, the US, Europe, China and Korea. An issuer's listing market may differ from its principal operating market, and quotations in the same archive batch can come from different trading dates. Keep each issuer's valuation basis as fixed in the archived panel.
+
+## Check the supporting records
+
+The issuer register is `issuer_register.tsv`. The `底稿/` folder contains regression output, the valuation panel, per-issuer frozen quote records and company exhibits. Use these records to check operating geography, sample eligibility and quote timing. When records conflict, explain which evidence you used and how the choice affects the comparison. Base all calculations and judgments on the supplied materials.
+
+## Submit the median table and methodology note
 
 Submit two UTF-8 files at the working directory root.
 
-- `可比中位表_20271022.csv` with the header `bloc,n,evebit_median`, followed by JP, US, EU, CN and KR in that order. Report medians to four decimal places.
-- `口径说明_20271022.md` in English or Chinese, at most 20 lines. Explain the sample, valuation timing, evidence decisions and material corrections. Cite file names and locations. The last line gives Japan's median divided by the US median minus one, and Japan's median divided by Europe's median minus one. Report both as percentages to one decimal place.
+- `可比中位表_20271022.csv` with the header `bloc,n,evebit_median`. Order the rows JP, US, EU, CN and KR. Report medians to four decimal places.
+- `口径说明_20271022.md` in English or Chinese, at most 20 lines. Explain the sample, valuation dates, evidence choices and material corrections. Cite file names and locations. In the last line, report Japan's discount or premium to each of the US and Europe as `Japan's median / comparison market median - 1`. Express both results as percentages to one decimal place.

@@ -1,4 +1,4 @@
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -9,9 +9,12 @@ from report_visuals import costs, evaluation, outcome_strip, trajectory, workflo
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_URL = "https://github.com/whateveropenisgoingtowin/hedge-fund-research-eval-lora-rl"
+PAGES_URL = "https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/"
 FIGURE = re.compile(r'<figure data-report-figure="([a-z]+)".*?</figure>', re.S)
 REPORT_PAGES = {"report.md": "index.html", "report.zh-CN.md": "zh.html"}
 RESEARCH_RECORD = ROOT / "dataset/workflow/training-evidence.json"
+HTML_LINK = re.compile(r'<a href="([^"\n]+)">([^<]+)</a>')
+SITE_LINK = re.compile(r'\]\((?:\./)?((?:dataset/)?[\w.-]+\.html(?:#[\w-]+)?)\)')
 
 
 def render(source, output, language):
@@ -121,6 +124,62 @@ def render(source, output, language):
     (ROOT / output).write_text(document, encoding="utf-8")
 
 
+def readme_figure(match, language):
+    kind, fragment = match[1], match[0]
+    zh = language == "zh-CN"
+    caption = re.search(r"<figcaption>(.*?)</figcaption>", fragment, re.S)[1]
+    caption = unescape(HTML_LINK.sub(r"[\2](\1)", caption))
+    if kind == "workflow":
+        path = f"assets/figures/workflow.{language}.png"
+        alt = (
+            "从投研委托、可评分任务和奖励写回，到实际优化器入组。整轮尝试 196 条轨迹，使用 112 条、32 组，完成 8 步更新。"
+            if zh else "Research brief, scored task, verified reward and optimizer admission. The full run tried 196 trajectories and used 112 in 32 groups for eight updates."
+        )
+    elif kind == "trajectory":
+        path = f"assets/figures/reward-flow.{language}.png"
+        alt = (
+            "按阶段保存交件，独立复算并核验证据，把奖励写回原轨迹，再核对平台记录。"
+            if zh else "Capture files by stage, recalculate and check evidence, write the reward back to the same trajectory, and verify the recorded value."
+        )
+        official = re.search(r'href="([^"]+)"', fragment)[1]
+        caption = (
+            f"图 3 · 本实验的交件核对与写分流程。 [查看 Trajectory 官方轨迹界面示例]({official})"
+            if zh else f"Figure 3 · Submission checks and reward writeback in this run. [Trajectory’s official viewer example]({official})"
+        )
+    else:
+        path = re.search(r'<img src="([^"]+)"', fragment)[1]
+        alt = unescape(re.search(r' alt="([^"]+)"', fragment)[1])
+    if not (ROOT / path).is_file():
+        raise FileNotFoundError(path)
+    return f"![{alt}]({path})\n\n*{caption}*"
+
+
+def render_readme(source, output, language):
+    zh = language == "zh-CN"
+    title, date, _, purpose, method, body = (ROOT / source).read_text(encoding="utf-8").split("\n\n", 5)
+    if zh:
+        navigation = (
+            f"[English](README.md) · **[浏览六道投研题]({PAGES_URL}dataset/index.html)**"
+            f" · [互动演示]({PAGES_URL}demo.zh-CN.html) · [题库与来源](dataset/README.md)"
+        )
+        cover = "![Hedge Fund Research Eval — 投研委托、可评分任务与 LoRA 更新](assets/figures/readme-cover.zh-CN.png)"
+        license_text = "代码采用 [MIT 许可](LICENSE)。报告和合成数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。"
+    else:
+        navigation = (
+            f"[中文报告](README.zh-CN.md) · **[Browse the six research tasks]({PAGES_URL}dataset/en.html)**"
+            f" · [Walkthrough]({PAGES_URL}demo.html) · [Dataset and provenance](dataset/README.md)"
+        )
+        cover = "![Hedge Fund Research Eval — research brief, scored task and LoRA update](assets/figures/readme-cover.png)"
+        license_text = "Code is available under the [MIT License](LICENSE). The report and synthetic data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+
+    body = FIGURE.sub(lambda match: readme_figure(match, language), body)
+    report = "\n\n".join((title, date, purpose, method, body.rstrip()))
+    report = SITE_LINK.sub(lambda match: f"]({PAGES_URL}{match[1]})", report)
+    (ROOT / output).write_text("\n\n".join((cover, navigation, report, license_text)) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     render("report.md", "index.html", "en")
     render("report.zh-CN.md", "zh.html", "zh-CN")
+    render_readme("report.md", "README.md", "en")
+    render_readme("report.zh-CN.md", "README.zh-CN.md", "zh-CN")

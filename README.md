@@ -1,27 +1,131 @@
-![Hedge Fund Research Eval — LoRA RL for investment research. Research brief, scored task, LoRA update.](assets/figures/readme-cover.png)
+![Hedge Fund Research Eval — research brief, scored task and LoRA update](assets/figures/readme-cover.png)
 
-**[Browse the six research tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html) · [中文阅题](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/index.html)**
+[中文报告](README.zh-CN.md) · **[Browse the six research tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html)** · [Walkthrough](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [Dataset and provenance](dataset/README.md)
 
-[English technical report](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/) · [中文技术报告](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/zh.html) · [Interactive walkthrough](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [中文演示](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.zh-CN.html)
+# LoRA RL for Hedge Fund Research
 
-## Training design
+*Hedge Fund Research Eval — LoRA RL · December 11, 2026*
 
-We used LoRA reinforcement learning to fine-tune **DeepSeek V4.1 Flash 1017** on tasks adapted from hedge fund research assignments. The experiment tested whether rewards based on calculations, evidence, and analyst review could improve deliverables on other assignments. The run completed **8 updates**, using **112 trajectories in 32 optimizer groups**.
+We used LoRA reinforcement learning to fine-tune DeepSeek V4.1 Flash 1017 on tasks adapted from hedge fund research assignments. We then compared the checkpoint with the base model on 18 tasks held out of training.
 
-One assignment asked the model to merge six infrastructure payback workbooks and independently check the financing costs. The reward separately checked live formulas and whether the audit caught double-counted financing costs. Another assignment asked the model to rebuild a supply-chain shortlist, then revise it after a follow-up without losing evidence-backed entries. The walkthrough traces the first submission, follow-up, and reward for that second workflow. [See the training evidence](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html#training)
+The rewards checked work an analyst would review, including which figures belonged in revenue, which assumptions remained unverified, and which evidence supported a conclusion. The public dataset includes six tasks whose training versions contributed to weight updates. The briefs and exhibits have been de-identified for release. [Follow a task from brief to training](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [Browse the six tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html)
 
-## Held-out evaluation
+## From a Research Brief to a Training Reward
 
-On 18 tasks held out of this training run, the adapter recorded **9 wins, 4 ties, 4 losses, and 1 unresolved comparison** against the base model. Three losses were severe. Each model ran each task once, and two model reviewers compared anonymized deliverables. The pairwise result and the number of deliverables ready to use measure different outcomes.
+![Research brief, scored task, verified reward and optimizer admission. The full run tried 196 trajectories and used 112 in 32 groups for eight updates.](assets/figures/workflow.en.png)
 
-![Paired evaluation on 18 tasks. Nine wins, four ties, four losses, one unresolved. Three losses were severe. Internally usable deliverables were 7 of 12 for base and 8 of 12 for the adapter. Both scored 0 of 6 on external tasks.](assets/figures/eval.en.png)
+*Figure 1 · From an omission in real research to a verified LoRA update. [Walk through the task](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html)*
 
-## Public task materials
+**The research brief.** In an actual supply-chain screen, an eligible upstream supplier never reached the review list. The initial draft grouped the sector too broadly and hid the component the supplier made. The review went back to the underlying supply constraints, broke the broad categories into specific components, and rebuilt the shortlist.
 
-The dataset includes six bilingual briefs and de-identified exhibits, from cash-payback models and EV/EBIT comparisons to supply-chain screening, expert interviews, and IPO disclosure checks. The training version of each task contributed to an optimizer update. The task viewer includes the briefs and exhibits. The data index links to the underlying files and per-task optimizer records. [Open the dataset index](dataset/README.md)
+**The RL task.** For the historical training case, we used fictional companies and source records to recreate that review problem. The model had to deliver a first shortlist and then revisit it on follow-up. The reward checked which entities belonged in the list, what evidence supported them, and whether the revision preserved valid calls. In the public version, a second-stage listing notice makes the evidence change easy to see. You can compare two submitted answers that use the same calculations and receive different rewards because they make different listing decisions.
 
-这六道公开题来自实际入训任务，涵盖现金回收模型、跨市场估值、标的筛选、专家访谈和招股书核验。阅题界面可直接查看中英文题面和脱敏后的附件。
+**The training.** We registered the historical tasks on Trajectory, checked the submitted work, and wrote the reward back to the trajectory that produced it. The shortlist case contributed **one optimizer group and two trajectories at update five**. Across the run, **112 trajectories in 32 groups** contributed to **eight LoRA updates**. The released page shows the public task’s authored local replays alongside the historical optimizer counts. [Open the walkthrough and training evidence](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html#training)
 
-Thanks to [Trajectory](https://www.trajectory.ai/) for the managed infrastructure and trial credits that supported the experiment.
+We followed the same approach on a real assignment to merge and audit six infrastructure payback workbooks. The original merge preserved formulas but carried over a double-counted financing cost. In training, we used synthetic workbooks and checked formula preservation and financial reconciliation independently. Two groups from that task entered the optimizer. The first case tests how to build a defensible shortlist. The second tests whether the numbers describe the right economics.
+
+## Evaluation on 18 Held-Out Tasks
+
+The shortlist and workbook audits above show what went into training. To see whether those research judgments would carry over to other assignments, we compared the step-eight checkpoint with the base model on **18 tasks held out of this training run**. The set included 12 internal research tasks and six external spreadsheet tasks. Both versions used the same source files and tools and ran each task once. Two independent model reviewers then compared the submissions blind.
+
+![On 18 held-out tasks, the tuned model won nine, tied four, lost four, and had one unresolved comparison. Three losses were severe. On 12 internal tasks, seven base submissions and eight tuned submissions were directly usable. Both had zero on six external tasks.](assets/figures/eval.en.png)
+
+*Figure 2 · Paired blind results on tasks held out of this run. The top compares the two submissions. The bottom counts whole deliverables rated directly usable.*
+
+On one held-out task, both models calculated **$668,800 in revenue exposure**. The base model mixed assumed cost savings into its final revenue estimate. The tuned model kept the two separate and marked the savings as unverified. Both reviewers rated the tuned deliverable usable.
+
+On another held-out task, the tuned model turned a **$30,000 first-year benefit into a reported $70,000 loss**. Across the blind evaluation, the tuned version won 9, tied 4, lost 4 and had 1 unresolved comparison. Three losses were severe.
+
+## Training Infrastructure
+
+Trajectory hosted the rollouts and the LoRA training. We defined the tasks, checked the deliverables, and wrote the rewards back to the corresponding trajectories. This follows Trajectory’s stated approach of letting practitioners define the standards used to improve a model. Fireworks AI and Mind Lab also publish post-training tools. [Trajectory’s launch](https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform) · [Fireworks Training API](https://fireworks.ai/blog/training-api-general-availability) · [Mind Lab MinT](https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence)
+
+## Public Task Materials
+
+The six de-identified training task packages include an eight-sector, 24-name supply-chain shortlist, a six-workbook cash-payback audit, a 69-issuer regional valuation audit, a screen-coverage investigation, an expert-interview revision, and a disclosure-version audit. Open a brief to see what the analyst has to deliver, then work from the attached exhibits. The guided walkthrough uses a smaller example to show staged submission and scoring. [Browse the tasks](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html) · [Run the walkthrough locally](dataset/workflow/README.md)
+
+## Technical record
+
+### Research tasks and training data
+
+The model reads fixed source packets, runs tools, edits workbooks and submits the actual files. Tasks cover reconciling measures across periods, tracing formulas, and linking claims to supporting evidence. A subset adds a follow-up that asks the model to revise the initial work while preserving the parts that remain correct.
+
+The training roster comprised 25 tasks derived from 21 source families. Nine retained a follow-up stage. The experiment started from the managed DeepSeek V4.1 Flash 1017 base configuration with no parent adapter. Low-rank adaptation updates small trainable weight matrices while keeping the base weights frozen. The product of the experiment was the step-eight LoRA weight checkpoint. The tools and submission interface served as the execution environment for the weight comparison. [LoRA paper](https://arxiv.org/abs/2106.09685)
+
+### Submission and reward
+
+1. **Capture the deliverable.** The training host read the model's submitted file bytes from the platform and bound them to the original trajectory and stage. On multi-stage tasks, it sealed the initial submission before delivering the follow-up. Each stage retained its own record, including when a model reused an unchanged attachment.
+2. **Verify what can be computed.** Task-specific checks reopened workbooks or read structured files, recomputed values from frozen inputs, and checked formulas, units, periods and required fields. For example, a formula check could change an upstream input and test whether the downstream output moved by the expected amount. A readable workbook with a broken reference could be scored as a business error.
+3. **Review claims that require interpretation.** Evidence-based rubric checks addressed issues such as whether a disclosure supported the stated inference or a revision answered the follow-up. Review findings named the criterion and pointed to evidence in the source or submission. In one staged rubric, pass, partial and fail accrued 1, 0.5 and 0 of the criterion weight. A failed critical criterion multiplied that stage's subtotal by 0.49, and the initial and follow-up stages contributed 25% and 75% respectively.
+4. **Write the verified scalar.** The host recorded the reward, a separate scoring event and the completion in order, then verified the final platform state. Retries reconciled prior writes against the same receipt. A missing or unreadable platform artifact, a timeout without a score, or unresolved conflict between a deterministic check and the review left the trajectory without a business reward. This preserved the difference between a technical failure and a valid submission that earned a low score.
+
+![Capture files by stage, recalculate and check evidence, write the reward back to the same trajectory, and verify the recorded value.](assets/figures/reward-flow.en.png)
+
+*Figure 3 · Submission checks and reward writeback in this run. [Trajectory’s official viewer example](https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal)*
+
+Two earlier attempts stopped before any optimizer update. The first stopped during reward reconciliation. The exact triggering API response is unknown. A replay verified recovery when reward components and the final scalar appeared at different times and when write confirmations were interrupted. The second stop came from rejecting an unchanged attachment reused across stages. The successful run incorporated both fixes. A suspect trajectory could be quarantined while the rest of its batch continued, provided the remaining submissions and reward writes reconciled.
+
+### Samples that reached the optimizer
+
+The managed run used Group Sequence Policy Optimization (GSPO). GSPO estimates advantage from relative rewards within a group. Its importance weight is computed at the sequence level. That makes the distinction between **a rollout that ran** and **a rollout that changed the weights** material. Four responses were sampled per group. A group could contribute with at least two eligible trajectories and differentiated rewards. The run excluded errors, timeouts, truncations, all-pass and all-fail groups, and zero-advantage samples as configured. [GSPO paper](https://arxiv.org/abs/2507.18071)
+
+| Training measure | Observed or configured value |
+| --- | ---: |
+| Tasks on the training roster | 25 |
+| Trajectory attempts in the successful run | 196 |
+| Trajectories consumed by the optimizer | 112 |
+| Groups consumed by the optimizer | 32 |
+| Distinct tasks represented in those groups | 20 |
+| Completed GSPO LoRA updates | 8 |
+| Nominal group size / minimum eligible trajectories | 4 / 2 |
+| Groups per update | 4 |
+| Learning rate | 0.000001 |
+| Rollout temperature / top-p | 1.0 / 1.0 |
+
+The 32 groups comprised four with two consumed trajectories, eight with three, and twenty with four. Counts come from the training service's optimizer admission records, reconciled with completed reward records. In total, 57.1% of attempts entered the optimizer. The group and trajectory counts measure the effective training dose. The remaining attempts also used execution capacity.
+
+### Paired evaluation
+
+The comparison ran the base configuration and the final step-eight adapter on the same 18 frozen tasks, with one rollout per arm per task. The task instructions, source file bytes, tool interfaces, inference settings and execution limits were matched. Twelve tasks came from earlier internal research material held out of this run, and six came from **SpreadsheetBench 2 Verified**, split evenly between financial modeling and formula debugging. Scoring materials were inaccessible to the model in both arms.
+
+Both managed evaluation jobs returned a top-level failure status with a generic error. All 36 underlying trajectories reached normal environment completion and yielded archived submissions. The results below come from independent review of those submissions, with local recalculation of the workbooks. The platform's aggregate score is outside this analysis.
+
+The independent reviewers were **two model reviewers**, identified here as Reviewer 1 and Reviewer 2. Each reviewed anonymized submissions and supporting evidence, worked without the other reviewer's ballot, and locked a case-level vote and usability decision before the model identity was revealed. Votes prioritized the decision, calculations and evidentiary support over differences in prose. Disagreements were checked against the original evidence. One remained unresolved. An output counted as directly usable only if both reviewers said it was.
+
+For the external tasks, the SpreadsheetBench 2 Verified comparator checked the designated cells against the reference after workbook recalculation. The review also examined incorrect formulas and unintended edits elsewhere in the workbook. As a check on the scoring setup, all six reference outputs passed and all six unedited inputs failed. The local LibreOffice recalculation path differed from the benchmark's official path, including its handling of iterative recalculation. These results cover a six-task sample. [SpreadsheetBench 2 Verified](https://spreadsheetbench.github.io/blog/spreadsheetbench-2-verified/)
+
+### Outcomes and representative examples
+
+| Evaluation set | Pairs | Adapter wins | Ties | Adapter losses | Unresolved | Severe regressions | Directly usable, base | Directly usable, adapter |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Internal research material | 12 | 6 | 3 | 3 | 0 | 2 | 7/12 | 8/12 |
+| External spreadsheet tasks | 6 | 3 | 1 | 1 | 1 | 1 | 0/6 | 0/6 |
+| **Total** | **18** | **9** | **4** | **4** | **1** | **3** | **7/18** | **8/18** |
+
+The three severe regressions were a subset of the four losses. A pairwise win means that one output was substantively better on that question. Professional usability required both reviewers to accept the entire deliverable. That distinction matters most on the spreadsheet tasks, where correcting more formulas could earn a win while unresolved errors still made the workbook unusable.
+
+- **Revenue exposure versus profit impact · Win.** Both arms calculated the same exposure from commissions and advertising. The base output put an assumed fulfillment cost saving and an advertising contribution margin adjustment into its reported revenue impact. The adapter reported the revenue exposure and kept fulfillment savings separate as an unverified assumption.
+- **Diluted EPS denominator · Win.** Both workbooks computed the same diluted EPS. The base output's written explanation reversed the direction of the denominator error. The adapter correctly explained that using the larger share count understated EPS. Both reviewers still rated both workbooks usable.
+- **First-year software economics · Severe regression.** For one option, US$300,000 of modeled savings minus US$150,000 in annual costs and US$120,000 in implementation costs leaves US$30,000 in first-year net benefit. The adapter reported a US$70,000 loss even though its own payback calculation implied recovery inside a year. Both reviewers preferred the base output.
+
+### Limits and cost
+
+Each pair represents one draw per arm. The sample is too small to establish a stable effect size or regression rate. The internal tasks were held out of this run but came from earlier project material. The external subset samples one benchmark, whose public materials may have appeared in the base model's training. These model-reviewed results measure performance on research deliverables. Investment returns and stock selection were outside the experiment's scope.
+
+The documented platform charges posted on December 10 totaled **US$224.01**. This comprised US$198.56 for the successful training run, US$1.22 for two earlier zero-update attempts and US$24.23 for the paired evaluation. The training charges were still pending final settlement at readback. This accounting covers the listed platform runs and excludes time spent constructing, reviewing and operating the experiment.
+
+![Trajectory had posted 224.01 US dollars as of December 10, 2026, China time. Successful training cost 198.56, paired evaluation 24.23, and two zero-update attempts 1.22. Final training settlement was pending.](assets/figures/cost.en.png)
+
+*Figure 4 · Posted platform charges for the successful run, paired evaluation and two earlier zero-update attempts, as of December 10, 2026, China time.*
+
+![Original Trajectory billing row showing US$180.84 for training and US$17.72 for sandbox usage, totaling US$198.56.](assets/figures/trajectory-billing-training.jpg)
+
+*Figure 5 · Trajectory billing entry for the successful training run. Training compute cost US$180.84 and sandbox usage cost US$17.72, totaling US$198.56. Cropped to the run’s cost columns on December 11, 2026, China time.*
+
+The public workflow reconstructs the mechanism of a task whose trajectories contributed an optimizer update. It uses newly authored synthetic inputs and includes the sealed draft, staged evidence, executable scoring and authored tool replays. Reproducing the historical results would require the frozen historical inputs, scoring materials, archived outputs and managed model configuration. [Public RL dataset](dataset/README.md)
+
+## Acknowledgment
+
+Thank you to the Trajectory team for the managed infrastructure and trial credits that supported this experiment. [Trajectory](https://www.trajectory.ai/)
 
 Code is available under the [MIT License](LICENSE). The report and synthetic data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

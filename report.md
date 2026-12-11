@@ -47,7 +47,7 @@ Trajectory hosted the rollouts and the LoRA training. We defined the tasks, chec
 
 ## Public Task Materials
 
-The dataset starts with the full eight-sector, 24-name shortlist and its two original synthetic input files. It also includes a six-workbook cash-payback audit, a 69-issuer regional valuation audit, a screen-coverage investigation, an expert-interview revision, and a disclosure-version audit. Open a brief to see what the analyst has to deliver, then work from the attached exhibits. The guided walkthrough uses a smaller example to show staged submission and scoring. [Browse the tasks](dataset/en.html) · [Run the walkthrough locally](dataset/workflow/README.md)
+The six de-identified training task packages include an eight-sector, 24-name supply-chain shortlist, a six-workbook cash-payback audit, a 69-issuer regional valuation audit, a screen-coverage investigation, an expert-interview revision, and a disclosure-version audit. Open a brief to see what the analyst has to deliver, then work from the attached exhibits. The guided walkthrough uses a smaller example to show staged submission and scoring. [Browse the tasks](dataset/en.html) · [Run the walkthrough locally](dataset/workflow/README.md)
 
 ## Technical record
 

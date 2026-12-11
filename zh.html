@@ -76,7 +76,7 @@
 <h2 id="section-3">训练平台</h2>
 <p>Trajectory 托管模型作答和 LoRA 更新。我们定义任务、核对交件，并把奖励写回对应的轨迹。这沿用了 Trajectory 提出的做法，由熟悉工作的人定义评判标准。Fireworks AI 和 Mind Lab 也提供后训练工具。 <a href="https://www.trajectory.ai/field-notes/introducing-the-trajectory-platform">Trajectory 平台发布</a> · <a href="https://fireworks.ai/blog/training-api-general-availability">Fireworks Training API</a> · <a href="https://www.mindlab.im/zh/updates/mint-rl-infrastructure-for-experiential-intelligence">Mind Lab MinT</a></p>
 <h2 id="section-4">公开任务与材料</h2>
-<p>从数据集可以打开八板块、24 家可投公司的完整任务和它实际入训时的两份合成底稿。另可查看六份现金回本工作簿的审计、69 家公司区域估值的复算、筛选漏列对账、专家访谈改稿和招股书跨版本核验。每题都列明委托、证据与交件要求。互动演示用规模较小的例子讲清交件和追问的顺序，并可在本地回跑评分。 <a href="dataset/index.html">浏览六道题</a> · <a href="demo.zh-CN.html">打开互动演示</a></p>
+<p>六套脱敏后的训练题包括八个板块的 24 家公司筛选、六份现金回本工作簿的审计、69 家公司区域估值的复算、筛选漏列对账、专家访谈改稿和招股书跨版本核验。每题都列明委托、证据与交件要求。互动演示用规模较小的例子讲清交件和追问的顺序，并可在本地回跑评分。 <a href="dataset/index.html">浏览六道题</a> · <a href="demo.zh-CN.html">打开互动演示</a></p>
 <h2 id="section-5">技术记录</h2>
 <h3>研究任务与训练数据</h3>
 <p>本实验让使用工具的模型依据固定材料完成投研交付。模型需要读取文档和数据、计算、编辑工作簿，并提交实际文件。任务关注的是可检查的研究行为，例如统一不同时期的指标口径、沿工作簿追踪公式，以及把分析结论对应到支持它的原始材料。部分任务在首答后追加要求，让模型修订已有成果，同时保留仍然正确的部分。</p>
