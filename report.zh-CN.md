@@ -11,12 +11,7 @@
 ## 从投研委托到训练奖励
 
 <figure data-report-figure="workflow" class="report-visual pipeline" aria-label="从投研委托到实际 LoRA 更新的四个环节">
-  <ol class="pipeline-stages">
-    <li><strong>真实投研委托</strong><span>产业链分类太粗，漏掉一家合格上游供应商。</span></li>
-    <li><strong>改成可评分任务</strong><span>资料、底表、初稿与追问一起进入任务，逐条按证据评分。</span></li>
-    <li><strong>Trajectory 执行</strong><span>模型交件，核对后将奖励写回同一条轨迹。</span></li>
-    <li><strong>优化器实际使用</strong><span>该题在第 5 步实际入组，贡献 1 组、2 条轨迹。</span></li>
-  </ol>
+  <a href="assets/figures/workflow.zh-CN.png"><img src="assets/figures/workflow.zh-CN.png" width="1440" height="656" alt="从投研委托、可评分任务和奖励写回，到实际优化器入组。整轮尝试 196 条轨迹，使用 112 条、32 组，完成 8 步更新。"></a>
   <figcaption>图 1 · 从一次真实投研漏列，到可核对的 LoRA 权重更新。<a href="demo.zh-CN.html">打开任务演示</a></figcaption>
 </figure>
 
@@ -67,7 +62,8 @@ Trajectory 托管模型作答和 LoRA 更新。我们定义任务、核对交件
 4. **回写已经核实的奖励。** 主控按顺序记录奖励、独立评分事件和完成状态，再核对平台最终状态。写入确认中断时，先依据同一回执核对已有写入，避免重复记分。若平台交件缺失或无法读取、超时后没有可评分结果，或确定性检查与审阅仍有未解决的冲突，则该轨迹不获得业务奖励。这样可以区分技术故障与有效交件获得的低分。
 
 <figure data-report-figure="trajectory" class="report-visual platform-example">
-  <figcaption>图 3 · Trajectory 官方公开的 ScreenSpot-Pro 轨迹查看器。<a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">查看原平台界面</a>。</figcaption>
+  <a href="assets/figures/reward-flow.zh-CN.png"><img src="assets/figures/reward-flow.zh-CN.png" width="1400" height="382" alt="按阶段保存交件，独立复算并核验证据，把奖励写回原轨迹，再核对平台记录。"></a>
+  <figcaption>图 3 · 本实验的交件核对与写分流程。 <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">查看 Trajectory 官方轨迹界面示例</a></figcaption>
 </figure>
 
 正式成功运行之前，有两次尝试在优化器更新前停止。第一次停止在奖励回读与核对环节，但没有捕获触发停机的精确API响应，因此不能确认原故障的具体根因。后续回放验证了奖励组件与最终总分先后出现、以及写入确认中断时的恢复处理。第二次停机原因已经明确：校验器错误地拒收了跨阶段沿用的未修改附件。

@@ -11,12 +11,7 @@ The rewards checked work an analyst would review, including which figures belong
 ## From a Research Brief to a Training Reward
 
 <figure data-report-figure="workflow" class="report-visual pipeline" aria-label="Four stages from a research brief to a LoRA update">
-  <ol class="pipeline-stages">
-    <li><strong>Research brief</strong><span>A broad supply-chain category hid an eligible upstream supplier.</span></li>
-    <li><strong>Scored task</strong><span>Build a shortlist, revisit it after a follow-up, and cite the evidence.</span></li>
-    <li><strong>Run on Trajectory</strong><span>Check the submitted files and write the reward back to the same trajectory.</span></li>
-    <li><strong>Optimizer update</strong><span>The task contributed one group and two trajectories at step five.</span></li>
-  </ol>
+  <a href="assets/figures/workflow.en.png"><img src="assets/figures/workflow.en.png" width="1440" height="656" alt="Research brief, scored task, verified reward and optimizer admission. The full run tried 196 trajectories and used 112 in 32 groups for eight updates."></a>
   <figcaption>Figure 1 · From an omission in real research to a verified LoRA update. <a href="demo.html">Walk through the task</a></figcaption>
 </figure>
 
@@ -65,7 +60,8 @@ The training roster comprised 25 tasks derived from 21 source families. Nine ret
 4. **Write the verified scalar.** The host recorded the reward, a separate scoring event and the completion in order, then verified the final platform state. Retries reconciled prior writes against the same receipt. A missing or unreadable platform artifact, a timeout without a score, or unresolved conflict between a deterministic check and the review left the trajectory without a business reward. This preserved the difference between a technical failure and a valid submission that earned a low score.
 
 <figure data-report-figure="trajectory" class="report-visual platform-example">
-  <figcaption>Figure 3 · ScreenSpot-Pro in the public Trajectory viewer. <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">Open the official platform example</a>.</figcaption>
+  <a href="assets/figures/reward-flow.en.png"><img src="assets/figures/reward-flow.en.png" width="1400" height="382" alt="Capture files by stage, recalculate and check evidence, write the reward back to the same trajectory, and verify the recorded value."></a>
+  <figcaption>Figure 3 · Submission checks and reward writeback in this run. <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">Trajectory’s official viewer example</a></figcaption>
 </figure>
 
 Two earlier attempts stopped before any optimizer update. The first stopped during reward reconciliation. The exact triggering API response is unknown. A replay verified recovery when reward components and the final scalar appeared at different times and when write confirmations were interrupted. The second stop came from rejecting an unchanged attachment reused across stages. The successful run incorporated both fixes. A suspect trajectory could be quarantined while the rest of its batch continued, provided the remaining submissions and reward writes reconciled.
