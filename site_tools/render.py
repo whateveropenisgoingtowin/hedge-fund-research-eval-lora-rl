@@ -178,8 +178,39 @@ def render_readme(source, output, language):
     (ROOT / output).write_text("\n\n".join((cover, navigation, report, license_text)) + "\n", encoding="utf-8")
 
 
+def render_followups():
+    markdown = MarkdownIt("commonmark")
+    folder = ROOT / "dataset/follow-ups"
+    for source in sorted(folder.glob("*.md")):
+        case, language = source.stem.split(".", 1)
+        zh = language == "zh-CN"
+        brief = source.read_text(encoding="utf-8")
+        label = brief.splitlines()[0].removeprefix("# ")
+        viewer, back = ("index.html", "返回题面") if zh else ("en.html", "Back to the task")
+        other, switch = ("en", "English") if zh else ("zh-CN", "中文")
+        page = f'''<!doctype html>
+<html lang="{language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{case} · {escape(label)}</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="../{viewer}#{case.lower()}">{case} · {back}</a>
+    <a href="{case}.{other}.html" lang="{other}">{switch}</a>
+  </div></header>
+  <main class="layout dataset-layout"><article>{markdown.render(brief)}</article></main>
+</body>
+</html>
+'''
+        source.with_suffix(".html").write_text(page, encoding="utf-8")
+
+
 if __name__ == "__main__":
     render("report.md", "index.html", "en")
     render("report.zh-CN.md", "zh.html", "zh-CN")
     render_readme("report.md", "README.md", "en")
     render_readme("report.zh-CN.md", "README.zh-CN.md", "zh-CN")
+    render_followups()
