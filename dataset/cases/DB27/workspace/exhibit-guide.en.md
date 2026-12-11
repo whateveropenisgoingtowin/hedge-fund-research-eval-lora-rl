@@ -1,6 +1,6 @@
 # Reading the screening exhibits
 
-Each line of a JSONL file is one record. `t` is the security ID, `last` the close, `mcap` market cap in USD, and `ath` the all-time high. `ret6m`, `ret3m`, `dist_1yhi` and `dist_ath` are percentages. An issuer named `模拟发行人020` is Simulated Issuer 020. The sector labels translate to industrial automation, semiconductors, software, utilities, transportation, medical devices, data centers and retail.
+Each line of a JSONL file is one record. `t` is the security ID, `last` the close, `mcap` market cap in USD, and `ath` the all-time high. `ret6m`, `ret3m`, `dist_1yhi` and `dist_ath` are percentages. Issuer names end in the numeric part of their security IDs. The exhibits retain the original labels. The sector labels translate to industrial automation, semiconductors, software, utilities, transportation, medical devices, data centers and retail.
 
 | Exhibit group | Contents |
 | --- | --- |

@@ -1,8 +1,8 @@
 # Rebuild the regional EV/EBIT comparison
 
-The portfolio manager wants to quantify Japan's valuation discount or premium to the US and Europe. The research desk has an archived panel of 69 issuers. Some issuers are listed outside their principal operating market, and the archive includes quotes from different times. Rebuild the EV/EBIT comparison for the 6 October 2027 archive so the portfolio manager can use it in the investment review.
+You are a cross-market equity analyst at an investment fund. For the investment review, the portfolio manager wants to quantify Japan’s EV/EBIT discount or premium to the US and Europe. The desk has an archived panel of 69 issuers. Some trade outside their principal operating market, and quotes in the archive come from different times. Rebuild the regional comparison for the 6 October 2027 archive and document your choice of evidence.
 
-Use the formal regression sample (Sample 2), group issuers by principal operations and keep each issuer's frozen valuation basis. Recalculate the issuer counts and medians for Japan, the US, Europe, China and Korea. Use the register, regression records, frozen quotations and company exhibits to check operating geography, sample membership and pricing. Explain conflicts in the archive, which evidence you followed and how those choices affect the comparison. Base your calculations on the supplied simulated evidence.
+Use the formal regression sample (Sample 2), group issuers by principal operations and keep each issuer's frozen valuation basis. Recalculate the issuer counts and medians for Japan, the US, Europe, China and Korea. Use the register, regression records, frozen quotations and company exhibits to check operating geography, sample membership and pricing. Explain conflicts in the archive, which evidence you followed and how those choices affect the comparison. Base all calculations and judgments on the supplied exhibits.
 
 Submit two UTF-8 files at the working directory root.
 

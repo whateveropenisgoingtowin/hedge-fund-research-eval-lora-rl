@@ -1,23 +1,29 @@
 from html import escape
+import json
 from pathlib import Path
 import re
 
 from markdown_it import MarkdownIt
 
+from report_visuals import costs, evaluation, outcome_strip, trajectory, workflow
+
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_URL = "https://github.com/whateveropenisgoingtowin/hedge-fund-research-eval-lora-rl"
+FIGURE = re.compile(r'<figure data-report-figure="([a-z]+)".*?</figure>', re.S)
+REPORT_PAGES = {"report.md": "index.html", "report.zh-CN.md": "zh.html"}
+RESEARCH_RECORD = ROOT / "dataset/workflow/training-evidence.json"
 
 
-def render(source, output, language, switch_text, contents, data_text):
-    dataset_url = "dataset/en.html" if language == "en" else "dataset/index.html"
+def render(source, output, language):
+    zh = language == "zh-CN"
+    dataset_url = "dataset/index.html" if zh else "dataset/en.html"
+    demo = "demo.zh-CN.html" if zh else "demo.html"
+    other = "index.html" if zh else "zh.html"
+    title, _, _, purpose, method, text = (ROOT / source).read_text(encoding="utf-8").split("\n\n", 5)
+    title = title.removeprefix("# ")
+    method = method.split(" [", 1)[0]
     markdown = MarkdownIt("commonmark", {"html": True}).enable("table")
-    tokens = markdown.parse((ROOT / source).read_text(encoding="utf-8"))
-    title = next(
-        tokens[index + 1].content
-        for index, token in enumerate(tokens)
-        if token.type == "heading_open" and token.tag == "h1"
-    )
-    pages = {"report.md": "index.html", "report.zh-CN.md": "zh.html"}
+    tokens = markdown.parse(text)
     sections = []
     for index, token in enumerate(tokens):
         if token.type == "heading_open" and token.tag == "h2":
@@ -27,22 +33,37 @@ def render(source, output, language, switch_text, contents, data_text):
             sections.append(f'<li><a href="#{anchor}">{escape(label)}</a></li>')
         for child in token.children or ():
             if child.type == "link_open":
-                href = child.attrGet("href") or ""
-                if href.removeprefix("./") in pages:
-                    child.attrSet("href", pages[href.removeprefix("./")])
-                if href.removeprefix("./") == "dataset/README.md":
+                href = (child.attrGet("href") or "").removeprefix("./")
+                if href in REPORT_PAGES:
+                    child.attrSet("href", REPORT_PAGES[href])
+                elif href == "dataset/README.md":
                     child.attrSet("href", dataset_url)
+                elif href == "dataset/workflow/README.md":
+                    child.attrSet("href", f"{REPOSITORY_URL}/blob/main/{href}")
+
+    training = json.loads(RESEARCH_RECORD.read_text())["historical_optimizer_run"]
+    figures = {
+        "workflow": workflow(zh, demo, training), "evaluation": evaluation(zh),
+        "trajectory": trajectory(zh, demo), "costs": costs(zh),
+    }
     body = markdown.renderer.render(tokens, markdown.options, {})
-    body = re.sub(r"(<table>.*?</table>)", r'<div class="table-scroll">\1</div>', body, flags=re.S)
-    other = "zh.html" if language == "en" else "index.html"
-    demo = "demo.html" if language == "en" else "demo.zh-CN.html"
-    demo_text = "Walkthrough" if language == "en" else "任务演示"
+    body = FIGURE.sub(lambda m: figures.get(m[1], m[0].replace('class="report-visual"', 'class="evidence billing-receipt"')), body)
+    body = re.sub(r"(<table>.*?</table>)", r'<div class="table-scroll" tabindex="0">\1</div>', body, flags=re.S)
+    switch = "English" if zh else "中文"
+    contents = "文章目录" if zh else "Contents"
+    demo_text = "任务演示" if zh else "Walkthrough"
+    data_text = "RL 题库" if zh else "RL dataset"
+    browse_text = "浏览六道投研题" if zh else "Browse the six research tasks"
+    report_text = "技术报告" if zh else "Technical report"
+    date = "2026 年 12 月 11 日" if zh else "December 11, 2026"
+    outcome_heading = "18 道留出题的配对结果" if zh else "18 held-out comparisons"
+    outcome_note = "两版模型每题各做一次。4 次失利中有 3 处严重退化。" if zh else "One submission per model per task. Three of the four losses were severe."
+    eval_text = "看盲评结果与代表案例" if zh else "See the evaluation and examples"
     description = (
-        "Follow a real investment research brief into LoRA RL training on Trajectory. "
-        "Explore six training-linked research tasks and their source exhibits."
-        if language == "en"
-        else "看真实投研委托如何改成 RL 任务并进入 Trajectory 训练。浏览六道实际入组任务的题面和证据。"
+        "看真实投研委托如何改成 RL 任务并进入 Trajectory 训练。浏览六道实际入组任务的题面和证据。"
+        if zh else "Follow a real investment research brief into LoRA RL training on Trajectory. Explore six training-linked tasks and their exhibits."
     )
+
     document = f'''<!doctype html>
 <html lang="{language}">
 <head>
@@ -54,23 +75,45 @@ def render(source, output, language, switch_text, contents, data_text):
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/report.css">
+  <link rel="stylesheet" href="assets/research-report.css">
 </head>
-<body>
-  <header class="top">
-    <div class="top-inner">
-      <a class="brand" href="index.html">Hedge Fund Research Eval — LoRA RL</a>
-      <nav aria-label="Hedge Fund Research Eval — LoRA RL">
+<body class="research-report">
+  <a class="skip" href="#article">{"跳到正文" if zh else "Skip to the report"}</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="project" href="index.html"><span>Hedge Fund Research Eval</span><span class="project-kind">LoRA RL</span></a>
+      <nav aria-label="{"站点导航" if zh else "Site navigation"}">
         <a href="{demo}">{demo_text}</a>
         <a href="{dataset_url}">{data_text}</a>
         <a href="{REPOSITORY_URL}">GitHub</a>
-        <a href="{other}" lang="{'zh-CN' if language == 'en' else 'en'}">{switch_text}</a>
+        <a class="language" href="{other}" lang="{"en" if zh else "zh-CN"}">{switch}</a>
       </nav>
     </div>
   </header>
-  <main class="layout">
-    <nav class="contents" aria-label="{contents}"><p>{contents}</p><ol>{''.join(sections)}</ol></nav>
-    <article>{body}</article>
+  <main>
+    <div class="hero">
+      <div class="page-width hero-inner">
+        <div class="hero-copy">
+          <p class="issue">{report_text}<span></span><time datetime="2026-12-11">{date}</time></p>
+          <h1>{escape(title)}</h1>
+          {markdown.render(purpose)}
+          <div class="hero-links"><a class="primary-link" href="{dataset_url}">{browse_text}<span aria-hidden="true">↗</span></a><a class="secondary-link" href="{demo}">{demo_text}<span aria-hidden="true">→</span></a></div>
+        </div>
+        <aside class="hero-result" aria-labelledby="result-heading">
+          <h2 id="result-heading">{outcome_heading}</h2>
+          {outcome_strip(zh)}
+          <p>{outcome_note}</p>
+          <a href="#section-2">{eval_text}<span aria-hidden="true">↓</span></a>
+        </aside>
+      </div>
+    </div>
+    <div class="page-width report-layout">
+      <nav class="contents" aria-label="{contents}"><p>{contents}</p><ol>{''.join(sections)}</ol></nav>
+      <article class="report-article" id="article">
+        <div class="article-lead">{markdown.render(method or "")}</div>
+        {body}
+      </article>
+    </div>
   </main>
 </body>
 </html>
@@ -78,7 +121,6 @@ def render(source, output, language, switch_text, contents, data_text):
     (ROOT / output).write_text(document, encoding="utf-8")
 
 
-
 if __name__ == "__main__":
-    render("report.md", "index.html", "en", "中文", "Contents", "RL dataset")
-    render("report.zh-CN.md", "zh.html", "zh-CN", "English", "目录", "RL 数据")
+    render("report.md", "index.html", "en")
+    render("report.zh-CN.md", "zh.html", "zh-CN")

@@ -1,6 +1,6 @@
 # Inference Economics Expert Interview
 
-The portfolio manager is interviewing an expert who deploys inference clusters. The team wants to compare the energy and cost efficiency of running the same model on local and overseas chips. The working question asks only how many tokens a cluster produces per dollar and per megawatt, leaving the measurement basis open. Rewrite it as two questions the interviewer can read aloud. Ask separately about throughput per megawatt of total facility power and output per dollar of total cost.
+You cover technology infrastructure for an investment fund and are preparing the portfolio manager to interview an inference cluster operator. The manager wants to compare the energy and cost efficiency of running the same model on local and overseas chips. The draft asks how many tokens a cluster produces per dollar and per megawatt, leaving the measurement basis open. Rewrite it as two questions the interviewer can read aloud. Ask separately about throughput per megawatt of total facility power and output per dollar of total cost.
 
 Cover all four pairings of Inkstone Flagship and Inkstone Lite with local and overseas chips. Establish comparable operating conditions, ask for measurements or ranges with a stated method, and identify missing evidence where a pairing cannot be compared. Use the supplied dashboard snapshot to establish the displayed metric names, units and available settings. Ask the expert for performance figures during the interview.
 

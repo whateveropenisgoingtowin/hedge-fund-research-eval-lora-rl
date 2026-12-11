@@ -2,7 +2,7 @@
 
 **[Open the English task viewer](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/en.html) · [打开中文阅题界面](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/dataset/index.html)**
 
-The six packages contain a bilingual assignment and the exhibits needed to complete it. Each corresponds to a task whose trajectories entered the optimizer in the December 10, 2026 Trajectory run. DB22 and DB27 retain the original synthetic exhibits used in training. The remaining four packages use reconstructed synthetic data that preserves the core assignment. The table reports optimizer admissions for the historical versions.
+Each package starts with a bilingual research brief that defines the decision, evidence and deliverables. The public materials have been de-identified. DB22 and DB27 retain exhibits from the historical run. The other four cases use reconstructed exhibits. The table records optimizer admissions for the historical versions in the December 10, 2026 Trajectory run.
 
 | Task | Research deliverable | Historical optimizer admission |
 | --- | --- | --- |
@@ -19,4 +19,4 @@ To try scoring, use the smaller [interactive walkthrough](../demo.html) and its 
 
 ## 中文导读
 
-六道题均对应 2026 年 12 月 10 日 Trajectory 训练中实际进入优化器的任务。每题可读中英文委托并打开合成证据。DB22 和 DB27 沿用入训时的合成底稿，其余四题重建了数据。DB22 与 DB74 的[第二轮追问](follow-ups/)单列，首轮交件封存后再读。想体验提交、追问和评分，可运行与六题分开的[互动演示](../demo.zh-CN.html)。
+六道题均对应 2026 年 12 月 10 日 Trajectory 训练中实际进入优化器的任务。中英文题面均交代研究背景、决策问题、证据和交件要求。公开题面和附件已脱敏。DB22、DB27 沿用实际入训底稿，其余四题使用重建底稿。DB22 与 DB74 的[第二轮追问](follow-ups/)单列，首轮交件封存后再读。想体验提交、追问和评分，可运行与六题分开的[互动演示](../demo.zh-CN.html)。

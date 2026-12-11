@@ -6,7 +6,7 @@ Can the judgment behind hedge fund research become part of a model? We turned re
 
 The six open task packages let you browse the brief and inspect the synthetic workbooks, filings, quotes, or tool evidence. Each task traces to a research assignment whose training version contributed to an optimizer update.
 
-- **[Technical report in English](report.md) · [中文技术报告](report.zh-CN.md)**
+- **[Technical report in English](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/) · [中文技术报告](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/zh.html)**
 - **[From research brief to a LoRA update](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.html) · [中文互动演示](https://whateveropenisgoingtowin.github.io/hedge-fund-research-eval-lora-rl/demo.zh-CN.html)**
 - [Dataset files and provenance](dataset/README.md)
 

@@ -4,13 +4,13 @@
 
 [Read in Chinese](report.zh-CN.md)
 
-We want to turn some of the judgment behind hedge fund research into a model we can keep improving. A good analyst can tell which numbers belong in revenue, which assumptions are still unverified, and when a new document should change a conclusion.
+We turned real investment research briefs into scored tasks and used Trajectory to train a LoRA adapter for DeepSeek V4.1 Flash 1017. The goal is to give an investment team a model it can improve using its own research standards.
 
-We started with actual research commissions and the analyst feedback that changed the work. We turned those workflows into tasks with source files, tools, a required deliverable, and a reward. Then we used Trajectory to train a LoRA adapter for DeepSeek V4.1 Flash 1017. **The dataset lets you inspect six tasks from the original 21 research assignments whose training versions contributed to weight updates.** Each comes with a bilingual brief and synthetic exhibits. A separate walkthrough shows scored example submissions. [Follow one research task from brief to training](demo.html) · [Browse the six tasks](dataset/en.html)
+An analyst needs to know which figures belong in revenue, which assumptions are still unverified, and when a new source should change a conclusion. The public dataset includes six tasks whose training versions contributed to weight updates. The briefs and exhibits have been de-identified for release. [Follow a task from brief to training](demo.html) · [Browse the six tasks](dataset/en.html)
 
 ## From a missed company to a weight update
 
-<figure class="report-visual pipeline" aria-label="Four stages from a research brief to a LoRA update">
+<figure data-report-figure="workflow" class="report-visual pipeline" aria-label="Four stages from a research brief to a LoRA update">
   <ol class="pipeline-stages">
     <li><strong>Research brief</strong><span>A broad supply-chain category hid an eligible upstream supplier.</span></li>
     <li><strong>Scored task</strong><span>Build a shortlist, revisit it after a follow-up, and cite the evidence.</span></li>
@@ -32,7 +32,7 @@ We followed the same approach on a real assignment to merge and audit six infras
 
 The shortlist and workbook audits above show what went into training. To see whether those research judgments would carry over to other assignments, we compared the step-eight checkpoint with the base model on **18 tasks held out of this training run**. The set included 12 internal research tasks and six external spreadsheet tasks. Both versions used the same source files and tools and ran each task once. Two independent model reviewers then compared the submissions blind.
 
-<figure class="report-visual">
+<figure data-report-figure="evaluation" class="report-visual">
   <a href="assets/figures/eval.en.png"><img src="assets/figures/eval.en.png" width="1400" height="1160" loading="lazy" alt="On 18 held-out tasks, the tuned model won nine, tied four, lost four, and had one unresolved comparison. Three losses were severe. On 12 internal tasks, seven base submissions and eight tuned submissions were directly usable. Both had zero on six external tasks."></a>
   <figcaption>Figure 2 · Paired blind results on tasks held out of this run. The top compares the two submissions. The bottom counts whole deliverables rated directly usable.</figcaption>
 </figure>
@@ -66,9 +66,8 @@ The training roster comprised 25 tasks derived from 21 source families. Nine ret
 3. **Review claims that require interpretation.** Evidence-based rubric checks addressed issues such as whether a disclosure supported the stated inference or a revision answered the follow-up. Review findings named the criterion and pointed to evidence in the source or submission. In one staged rubric, pass, partial and fail accrued 1, 0.5 and 0 of the criterion weight. A failed critical criterion multiplied that stage's subtotal by 0.49, and the initial and follow-up stages contributed 25% and 75% respectively.
 4. **Write the verified scalar.** The host recorded the reward, a separate scoring event and the completion in order, then verified the final platform state. Retries reconciled prior writes against the same receipt. A missing or unreadable platform artifact, a timeout without a score, or unresolved conflict between a deterministic check and the review left the trajectory without a business reward. This preserved the difference between a technical failure and a valid submission that earned a low score.
 
-<figure class="report-visual platform-example">
-  <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal"><img src="https://ax8atrczyjskrr9y.public.blob.vercel-storage.com/media/multimodal-screenspot-pro-sjz6yOXwnzuA1yQVNl8qCzweUuNq5K.webp" width="748" height="638" loading="lazy" alt="Trajectory’s web viewer shows the training step, attempt, tool action, pass status, and reward for a ScreenSpot-Pro task."></a>
-  <figcaption>Figure 3 · The Trajectory web viewer as shown in the platform’s public ScreenSpot-Pro example. <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">Trajectory Field Notes, December 7, 2026</a></figcaption>
+<figure data-report-figure="trajectory" class="report-visual platform-example">
+  <figcaption>Figure 3 · ScreenSpot-Pro in the public Trajectory viewer. <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">Open the official platform example</a>.</figcaption>
 </figure>
 
 Two earlier attempts stopped before any optimizer update. The first stopped during reward reconciliation. The exact triggering API response is unknown. A replay verified recovery when reward components and the final scalar appeared at different times and when write confirmations were interrupted. The second stop came from rejecting an unchanged attachment reused across stages. The successful run incorporated both fixes. A suspect trajectory could be quarantined while the rest of its batch continued, provided the remaining submissions and reward writes reconciled.
@@ -122,12 +121,12 @@ Each pair represents one draw per arm. The sample is too small to establish a st
 
 The documented platform charges posted on December 10 totaled **US$224.01**. This comprised US$198.56 for the successful training run, US$1.22 for two earlier zero-update attempts and US$24.23 for the paired evaluation. The training charges were still pending final settlement at readback. This accounting covers the listed platform runs and excludes time spent constructing, reviewing and operating the experiment.
 
-<figure class="report-visual">
+<figure data-report-figure="costs" class="report-visual">
   <a href="assets/figures/cost.en.png"><img src="assets/figures/cost.en.png" width="1400" height="888" loading="lazy" alt="Trajectory had posted 224.01 US dollars as of December 10, 2026, China time. Successful training cost 198.56, paired evaluation 24.23, and two zero-update attempts 1.22. Final training settlement was pending."></a>
   <figcaption>Figure 4 · Posted platform charges for the successful run, paired evaluation and two earlier zero-update attempts, as of December 10, 2026, China time.</figcaption>
 </figure>
 
-<figure class="report-visual">
+<figure data-report-figure="receipt" class="report-visual">
   <a href="assets/figures/trajectory-billing-training.jpg"><img src="assets/figures/trajectory-billing-training.jpg" width="600" height="95" alt="Original Trajectory billing row showing US$180.84 for training and US$17.72 for sandbox usage, totaling US$198.56."></a>
   <figcaption>Figure 5 · Trajectory billing entry for the successful training run. Training compute cost US$180.84 and sandbox usage cost US$17.72, totaling US$198.56. Cropped to the run’s cost columns on December 11, 2026, China time.</figcaption>
 </figure>

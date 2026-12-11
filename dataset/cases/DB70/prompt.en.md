@@ -1,6 +1,6 @@
 # Audit four versions of an IPO disclosure
 
-The portfolio manager is preparing an IPO brief for Talvek Passage Systems and needs to distinguish actual changes in terms from figures that only became available later. The desk's automated tracker records claims to be checked. Reconcile it against the four filings: the 4 September 2031 S-1, the 19 September and 7 October S-1/A amendments, and the final 14 October 424B4. Write an audit the manager can cite. The issuer and exhibits are fictional.
+You are the fund’s IPO analyst. The portfolio manager is preparing a brief for Talvek Passage Systems and needs to distinguish real changes in offering terms from figures disclosed for the first time. Verify the research desk’s automated tracker against the 4 September 2031 S-1, the 19 September and 7 October S-1/A amendments, and the final 14 October 424B4. Deliver a claim-by-claim audit the manager can cite.
 
 Audit each claim marked 数值改 (numeric change) or 留白→定稿 (placeholder to definite value) in 轨 B · 头条事实跨版本 (Track B · headline facts across versions). The claims cover capitalization and dilution, founder equity awards, lockups, financing history and offering terms. Check the risk-factor counts for additions, deletions and retentions, and check the counterparty index for purported new counterparties. State the versions and populations being compared, the values and changes you can recalculate, and the filing locations. If a claim cannot be verified, explain what evidence is missing.
 

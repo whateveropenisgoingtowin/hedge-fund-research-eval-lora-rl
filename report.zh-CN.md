@@ -4,13 +4,13 @@
 
 [English](./report.md)
 
-我们想把对冲基金投研中反复使用的判断标准，训练进一个可以持续改进的模型。分析师拿到一份材料，要判断哪些数字属于收入、哪些假设还没验证，以及哪条新证据足以改变结论。
+我们把真实投研委托改成可评分的任务，在 Trajectory 上对 DeepSeek V4.1 Flash 1017 做 LoRA 强化学习，让投研团队可以用自己的工作标准持续改进模型。
 
-我们从真实投研委托、审阅意见和交付件出发，把判断标准转成带有资料、工具、交件要求和评分器的训练任务，再放到 Trajectory 上对 DeepSeek V4.1 Flash 1017 做 LoRA 强化学习。**数据集挑出原 21 题中六道实际参与权重更新的任务**，提供中英文委托与合成证据附件。另有一个独立演示，可以查看作答和评分对照。 [看一条投研委托怎样变成训练](demo.zh-CN.html) · [浏览六道题](dataset/index.html)
+分析师拿到一份材料，要判断哪些数字属于收入、哪些假设还没验证，以及哪条新证据足以改变结论。公开题库选了六道实际贡献过权重更新的任务，题面和附件已为发布做过脱敏处理。 [看任务如何进入训练](demo.zh-CN.html) · [浏览六道题](dataset/index.html)
 
 ## 一次漏列，怎样变成一次权重更新
 
-<figure class="report-visual pipeline" aria-label="从投研委托到实际 LoRA 更新的四个环节">
+<figure data-report-figure="workflow" class="report-visual pipeline" aria-label="从投研委托到实际 LoRA 更新的四个环节">
   <ol class="pipeline-stages">
     <li><strong>真实投研委托</strong><span>产业链分类太粗，漏掉一家合格上游供应商。</span></li>
     <li><strong>改成可评分任务</strong><span>资料、底表、初稿与追问一起进入任务，逐条按证据评分。</span></li>
@@ -32,7 +32,7 @@
 
 前面的候选清单和工作簿审计展示了投研任务怎么进入训练。完成第 8 步后，我们拿**本轮未参与训练的 18 道留出题**比较基座和训后版，检验这些判断能不能用在别的任务上。题目包括 12 道内部投研任务和 6 道外部表格题。两版拿到相同的资料和工具，每题各做一次，再由两名独立的模型评审盲评交件。
 
-<figure class="report-visual">
+<figure data-report-figure="evaluation" class="report-visual">
   <a href="assets/figures/eval.zh-CN.png"><img src="assets/figures/eval.zh-CN.png" width="1400" height="1160" loading="lazy" alt="18 道留出题中，训后版 9 胜、4 平、4 负、1 道未决；4 负中有 3 处严重退化。12 道内部题可直接使用的交件为基座 7 份、训后版 8 份；6 道外部题两版均为 0 份。"></a>
   <figcaption>图 2 · 训练后对本轮留出题的配对盲评。上半部分比较两份交件，下半部分统计整份交件可直接使用的数量。</figcaption>
 </figure>
@@ -68,9 +68,8 @@ Trajectory 在平台发布时提出，让最了解工作的人定义什么算好
 3. **审阅需要解释的判断。** 证据型评分规则用于判断披露是否支持某项推论、修订是否回应了续答要求等问题。审阅意见写明判据，并指向原件或交件中的证据。在一套阶段评分规则中，通过、部分通过和失败分别获得该项权重的1、0.5和0；关键项失败后，该阶段小计乘以0.49；首答与续答分别占25%和75%。这是一套具体规则，并非所有题目的统一权重。
 4. **回写已经核实的奖励。** 主控按顺序记录奖励、独立评分事件和完成状态，再核对平台最终状态。写入确认中断时，先依据同一回执核对已有写入，避免重复记分。若平台交件缺失或无法读取、超时后没有可评分结果，或确定性检查与审阅仍有未解决的冲突，则该轨迹不获得业务奖励。这样可以区分技术故障与有效交件获得的低分。
 
-<figure class="report-visual platform-example">
-  <a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal"><img src="https://ax8atrczyjskrr9y.public.blob.vercel-storage.com/media/multimodal-screenspot-pro-sjz6yOXwnzuA1yQVNl8qCzweUuNq5K.webp" width="748" height="638" loading="lazy" alt="Trajectory 网页端的轨迹查看器。同一屏显示 ScreenSpot-Pro 任务的训练步、尝试次数、工具操作、通过状态与奖励。"></a>
-  <figcaption>图 3 · Trajectory 官方公开的轨迹查看器，展示 ScreenSpot-Pro 示例的训练步、工具动作和奖励。<a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">Trajectory Field Notes，2026 年 12 月 7 日</a></figcaption>
+<figure data-report-figure="trajectory" class="report-visual platform-example">
+  <figcaption>图 3 · Trajectory 官方公开的 ScreenSpot-Pro 轨迹查看器。<a href="https://www.trajectory.ai/field-notes/whats-shipping-2026-12-07#trajectory-goes-multimodal">查看原平台界面</a>。</figcaption>
 </figure>
 
 正式成功运行之前，有两次尝试在优化器更新前停止。第一次停止在奖励回读与核对环节，但没有捕获触发停机的精确API响应，因此不能确认原故障的具体根因。后续回放验证了奖励组件与最终总分先后出现、以及写入确认中断时的恢复处理。第二次停机原因已经明确：校验器错误地拒收了跨阶段沿用的未修改附件。
@@ -128,12 +127,12 @@ Trajectory 在平台发布时提出，让最了解工作的人定义什么算好
 
 截至2026年12月10日的读回记录，相关平台已记账费用合计 **224.01美元**：成功训练运行198.56美元，两次尚未产生优化器更新的早期尝试1.22美元，配对评测24.23美元。读回时训练费用尚未最终结算。这个口径只覆盖列出的平台运行，不包括构建材料、审阅及运营实验所用的时间，也不应直接理解为个人现金支出。
 
-<figure class="report-visual">
+<figure data-report-figure="costs" class="report-visual">
   <a href="assets/figures/cost.zh-CN.png"><img src="assets/figures/cost.zh-CN.png" width="1400" height="888" loading="lazy" alt="Trajectory 截至北京时间 2026 年 12 月 10 日已入账 224.01 美元。正式训练 198.56 美元，配对评测 24.23 美元，两次零更新尝试 1.22 美元。训练费用仍待最终结算。"></a>
   <figcaption>图 4 · 本次实验的平台已入账费用，按正式训练、配对评测和前两次零更新尝试拆分。统计截至北京时间 2026 年 12 月 10 日。</figcaption>
 </figure>
 
-<figure class="report-visual">
+<figure data-report-figure="receipt" class="report-visual">
   <a href="assets/figures/trajectory-billing-training.jpg"><img src="assets/figures/trajectory-billing-training.jpg" width="600" height="95" alt="Trajectory 原账单费用栏。训练 180.84 美元，沙箱 17.72 美元，合计 198.56 美元。"></a>
   <figcaption>图 5 · Trajectory 账单页的正式训练条目。训练计算 180.84 美元，沙箱 17.72 美元，合计 198.56 美元。截图截于北京时间 2026 年 12 月 11 日，仅保留该次运行的费用栏。</figcaption>
 </figure>
